@@ -8,9 +8,11 @@ the website, access arrangements, or support scope changes.
 ## What this handover is
 
 This is an **operational handover** for the live website: its editorial CMS,
-content assets, service access, training, and support record. It is not a
-transfer of source-code ownership or developer-managed hosting. Any change to
-that technical ownership arrangement must be agreed separately in writing.
+content assets, service access, and support record. The client has now requested
+client-owned technical accounts for GitHub, Vercel, Cloudflare, and Upstash.
+Those accounts must be created and tested before the access register is marked
+complete. The website's separate LMS and mobile-app development teams remain
+outside this handover.
 
 ## Simple Google Drive package
 
@@ -21,26 +23,25 @@ Keep the top level small and recognisable:
 iProduce Africa Website Handover
 ├── 01 iProduce Africa Website Handover Summary.pdf
 ├── 02 iProduce Africa CMS Editor Guide.pdf
-├── 03 Access and Accounts (Restricted)
-│   └── iProduce Africa - Client Access Summary.xlsx
-├── 04 Training Recording
-│   └── Recording file or link, with short chapter timestamps
+└── 03 Client Access Summary.xlsx
 ```
 
 The two PDFs and simple access summary in `client-ready/` are the client copies.
 The matching Word files are editable masters for future corrections. The full
 Access and Open Items Register remains an internal closeout record and should
 not be uploaded to the client Drive. The Markdown files are working sources and
-meeting aids, not additional client deliverables.
+meeting aids, not additional client deliverables. No recording is required in
+the client package; the CMS walkthrough can be completed live if requested.
 
 ## Before sharing
 
 1. Confirm the agreed support period and final issue date. Tobi Seun Ajayi's
    nominated account email is `ibotajayi@gmail.com`. Then export fresh PDFs
    from the editable masters.
-2. Confirm the simple access summary is current. Do not enter passwords or
-   secret keys.
-3. Upload the two PDFs, simple access summary, and recording.
+2. Confirm the simple access summary is current. Mark technical services as
+   pending until the client-owned accounts are created and tested. Do not enter
+   passwords or secret keys.
+3. Upload the two PDFs and simple access summary.
 4. Give the nominated client administrator **Editor** access and give
    read-only participants **Viewer** access. Restrict the access/account folder
    to the two people who need it if the wider handover folder has more viewers.

@@ -3,17 +3,27 @@
 Use the full **Access and Open Items Register** privately for detailed closeout
 tracking. Give the client only the one-sheet **Client Access Summary**.
 
-During handover:
+The agreed target arrangement after the 10 August 2026 handover review is:
 
 1. Confirm `dev@iproduceafrica.com` as the setup account for client services.
-2. Under Sanity only, record `content@iproduceafrica.com` and Tobi Seun Ajayi
+2. Use client-owned teams or organisations where a service supports them. Add
+   Hassan as an individual technical collaborator rather than relying on a
+   shared password wherever possible.
+3. Under Sanity, record `content@iproduceafrica.com` and Tobi Seun Ajayi
    (`ibotajayi@gmail.com`) as additional editors.
-3. Complete password changes and two-factor authentication inside each service
+4. Complete password changes and two-factor authentication inside each service
    or the client-approved password manager.
-4. Never place passwords, API keys, secrets, or recovery codes in the workbook.
-5. After handover, the client manages its account users, passwords, recovery
+5. Never place passwords, API keys, secrets, or recovery codes in the workbook.
+6. After handover, the client manages its account users, passwords, recovery
    methods, and future access changes.
 
-GitHub, Vercel, Cloudflare Turnstile, and Upstash remain developer-managed under
-the current arrangement. A future transfer requires a separate written
-decision.
+GitHub, Vercel, Cloudflare Turnstile, and Upstash are **client-owned setup
+actions** from the review. They remain pending until the new accounts are
+created with `dev@iproduceafrica.com`, Hassan is invited, production settings
+are tested, and temporary keys are rotated. The domain registrar or authoritative
+DNS provider must also be confirmed before any DNS record changes. Preserve Zoho
+MX records and Resend/verification TXT records during DNS work.
+
+The membership form simplification agreed in the same review is a separate
+implementation change request. It is not an account-access action and should be
+tracked with its own scope and acceptance checks.

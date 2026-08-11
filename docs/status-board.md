@@ -51,6 +51,22 @@ Use this as the quick checkpoint list across shared sections and public pages.
       traced to the existing partner marquee. Unrelated to the header or the
       LMS work; track and fix separately.
 
+## 10 August 2026 review — membership and technical handover
+
+- [ ] Implement the approved membership-form change request in
+      `docs/agent-prompts/iproduce-membership-form-change.md`: one page, full
+      name, phone, optional email, country defaulting to Nigeria, conditional
+      Nigerian state, and client-approved category.
+- [ ] Remove organisation, sector, role, reason, the review step, and the
+      membership-form Turnstile dependency only; retain honeypot and Upstash
+      rate limiting.
+- [ ] Show the editable Sanity community link on the post-submit success state.
+- [ ] Obtain Toby's final category list and record sign-off before production.
+- [ ] Create and test client-owned GitHub, Vercel, Cloudflare, and Upstash
+      accounts using `dev@iproduceafrica.com`; invite Hassan as collaborator.
+- [ ] Verify the authoritative domain/DNS provider before changing records;
+      preserve Zoho MX and Resend/TXT records.
+
 ## Pages
 
 - [x] Home page static implementation complete enough for review
@@ -116,4 +132,6 @@ Use this as the quick checkpoint list across shared sections and public pages.
   - [x] Branded editable Word masters and visually verified client PDFs prepared
         in `docs/client-handover/client-ready/`
   - [ ] Confirm support period, final issue date, Tobi's access through
-        `ibotajayi@gmail.com`, recording, and final delivery email
+        `ibotajayi@gmail.com`, and final delivery email. Complete the CMS
+        walkthrough live if requested; a recording is optional and is not part
+        of the client folder.

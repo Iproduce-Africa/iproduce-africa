@@ -9,6 +9,15 @@ apex/`www` website DNS → Vercel when the client schedules public cutover.
 File/folder map: `docs/email-structure.md`. Handoff checklist:
 `docs/production-form-delivery-cutover.md`.
 
+**Approved follow-up (2026-08-10):** the membership application will become a
+single low-friction form with optional email, conditional Nigerian state, and a
+category field. Its submitter receipt must be conditional on an email address;
+internal notifications must tolerate a missing email. The membership path may
+skip Turnstile for poor-network accessibility while retaining the honeypot and
+Upstash rate limit. Other public forms keep the shared Turnstile verification.
+This follow-up is not implemented until the change request is accepted and
+verified.
+
 Original planning reference: mirror patterns from `wardwise-demo` (`src/lib/email/`,
 `pnpm email:dev`, API route shape, Turnstile verification, honeypot handling).
 

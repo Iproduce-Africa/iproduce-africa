@@ -2,15 +2,20 @@
 
 ## Status
 
-Shipped 2026-06-19. Three-step dialog + success panel driven by supplied
-screenshots (About you → Your work → Review → Application received).
+Baseline shipped 2026-06-19. The 10 August 2026 client review approved a
+lower-friction change request: replace the membership wizard with one page and
+use the existing success panel as the post-submit state. The baseline remains
+in the current checkout until the change request is implemented and verified;
+do not mark the new field/security/link behaviour complete before that work.
 
 ## Purpose
 
-Offer a focused, step-by-step membership application flow from primary
-`Join our Community` CTAs without replacing the inline form at
-`#membership-application`. POSTs to `/api/community/application` with
-`source: "dialog"` (Resend internal + receipt, Turnstile on review step).
+Offer a low-friction membership application from primary `Join our Community`
+CTAs and the inline `#membership-application` form. The approved target is a
+single page with full name, phone, optional email, country, conditional
+Nigerian state, and a client-approved category. POSTs continue to use
+`/api/community/application` with the existing source values. The success
+state may expose the existing Sanity-managed WhatsApp/Telegram community link.
 
 ## Trigger points
 
@@ -31,6 +36,18 @@ Offer a focused, step-by-step membership application flow from primary
    fields, why-join quote). No static persona badge; no duplicate sector chip row.
 
 No `role` field in the dialog (design omission). Inline form still collects role.
+
+## Approved follow-up
+
+- Remove organisation, sector, role, reason-for-joining, and the separate
+  review step from membership only.
+- Remove mandatory Turnstile from membership only because of poor-network
+  friction; retain the honeypot, Upstash rate limiting, and validation.
+- Make the receipt conditional on an optional email address.
+- Reuse `siteSettings.telegramUrl` and `siteSettings.whatsappUrl` for the
+  post-submit community action; do not add duplicate Sanity fields.
+- When `Other` is selected in the category field, reveal a short required
+  description field and hide/clear it when another category is selected.
 
 ## Reuse map
 

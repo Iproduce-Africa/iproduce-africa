@@ -162,9 +162,11 @@ Mailchimp newsletter lifecycle QA remains tracked separately in
 - Create or verify client-owned Google Search Console and Bing Webmaster
   properties.
 - Submit `https://iproduceafrica.com/sitemap.xml`.
-- Confirm client access to Sanity, Vercel, GitHub, DNS, Zoho, Resend, and
-  Mailchimp.
-- Record a short CMS training video covering Articles, Webinars, Categories,
-  Site Settings, media, and publishing.
+- Confirm client access/ownership for Sanity, Vercel, GitHub, DNS, Zoho, Resend,
+  Mailchimp, Cloudflare, and Upstash. The 10 August review targets
+  `dev@iproduceafrica.com` for the client-owned technical services, with Hassan
+  as an individual collaborator.
+- Run the CMS walkthrough live. A recording is optional and is not required in
+  the permanent client package.
 - Provide a short guide for CMS, hosting, DNS, forms, email providers,
   rollback, support contacts, and the one-release archive-removal checkpoint.

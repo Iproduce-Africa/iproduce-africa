@@ -3,6 +3,24 @@
 Keep this log short. It exists so Nabeel, Codex, Cursor, Claude, or any future
 agent can continue work without depending on chat history.
 
+## 10 August 2026 review — handover decision and membership change request
+
+Reviewed the recorded client handover meeting and the signed commercial
+proposal. The proposal describes the included forms as simple, single-step
+forms, so the removal of the membership wizard/review screen is aligned with
+the original form boundary. The newly requested field set, category taxonomy,
+conditional Nigerian state, Turnstile exception, success-state community link,
+and related email/API changes are tracked as a separate post-review change
+request until the final category list is approved.
+
+The target technical ownership arrangement is now client-owned GitHub, Vercel,
+Cloudflare, and Upstash accounts using `dev@iproduceafrica.com`, with Hassan as
+an individual collaborator. The client access summary has been updated to show
+this as pending setup rather than claiming that access already exists. DNS must
+be verified at the authoritative registrar/provider before any change, with
+Zoho MX and Resend/TXT records preserved. No credentials or secret keys belong
+in the client workbook.
+
 ## Client-ready handover documents (2026-08-03)
 
 Prepared a deliberately small, professional client package: a branded Website
