@@ -39,7 +39,7 @@ export function WhyJoinUsSection({
           <div className="flex flex-col gap-5 sm:gap-10 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-2xl">
               <EyebrowBadge>{whyJoinUs.eyebrow}</EyebrowBadge>
-              <h2 className="text-foreground mt-3 font-serif text-2xl leading-tight font-semibold tracking-[-0.01em] sm:text-4xl sm:leading-[48px]">
+              <h2 className="text-foreground mt-3 font-serif text-2xl leading-tight font-semibold tracking-[-0.01em] sm:text-4xl sm:leading-12">
                 {whyJoinUs.title}
               </h2>
             </div>

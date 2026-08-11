@@ -93,7 +93,7 @@ export function HeroSection({ hero }: { hero: HomePageContent["hero"] }) {
       </div>
 
       {/* Desktop: full-bleed overlay layout */}
-      <div className="relative hidden min-h-[720px] overflow-hidden md:block">
+      <div className="relative hidden min-h-180 overflow-hidden md:block">
         <Image
           src={heroShell.image}
           alt={heroShell.imageAlt}
@@ -110,7 +110,7 @@ export function HeroSection({ hero }: { hero: HomePageContent["hero"] }) {
           }}
         />
 
-        <div className="max-w-8xl relative mx-auto flex min-h-[720px] w-full items-end px-4 pt-16 pb-[72px] sm:px-6 lg:px-8 xl:px-10">
+        <div className="max-w-8xl relative mx-auto flex min-h-180 w-full items-end px-4 pt-16 pb-18 sm:px-6 lg:px-8 xl:px-10">
           <div className="flex w-full flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-3xl">
               <MotionFade>
@@ -118,11 +118,11 @@ export function HeroSection({ hero }: { hero: HomePageContent["hero"] }) {
                   {heroShell.eyebrow}
                 </EyebrowPill>
 
-                <h1 className="mt-6 font-serif text-4xl leading-[1.06] font-semibold tracking-[-0.02em] text-white sm:text-5xl lg:text-[72px] lg:leading-[76px]">
+                <h1 className="leading-2.65 lg:text-18 mt-6 font-serif text-4xl font-semibold tracking-[-0.02em] text-white sm:text-5xl lg:leading-19">
                   {hero.title}
                 </h1>
 
-                <p className="mt-8 max-w-[618px] text-lg leading-7 text-white">
+                <p className="mt-8 max-w-154.5 text-lg leading-7 text-white">
                   {hero.description}
                 </p>
               </MotionFade>
@@ -159,7 +159,7 @@ export function HeroSection({ hero }: { hero: HomePageContent["hero"] }) {
 
             <MotionFade
               delay={0.18}
-              className="bg-forest-950/45 hidden w-full max-w-[360px] rounded-xl border border-white/20 p-5 text-white shadow-[0_24px_70px_-36px_rgba(0,0,0,0.7)] backdrop-blur-md lg:block"
+              className="bg-forest-950/45 hidden w-full max-w-90 rounded-xl border border-white/20 p-5 text-white shadow-[0_24px_70px_-36px_rgba(0,0,0,0.7)] backdrop-blur-md lg:block"
             >
               <div className="flex items-center gap-2">
                 <span

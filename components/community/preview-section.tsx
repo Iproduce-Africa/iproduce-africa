@@ -39,7 +39,7 @@ export function CommunityPreviewSection({
           <MotionFade className="order-1 flex flex-col gap-8 lg:order-2">
             <div>
               <EyebrowBadge>{section.eyebrow}</EyebrowBadge>
-              <h2 className="text-foreground mt-3 font-serif text-2xl leading-tight font-semibold tracking-[-0.01em] sm:text-4xl sm:leading-[48px]">
+              <h2 className="text-foreground mt-3 font-serif text-2xl leading-tight font-semibold tracking-[-0.01em] sm:text-4xl sm:leading-12">
                 {section.title}
               </h2>
               <p className="text-fg-muted mt-4 text-base leading-7">

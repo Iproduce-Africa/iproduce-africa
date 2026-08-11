@@ -21,11 +21,11 @@ export function CoreFocusSection({
           <div className="flex flex-col gap-5 sm:gap-10 lg:flex-row lg:items-end lg:justify-between">
             <div>
               <EyebrowBadge>Core areas of focus</EyebrowBadge>
-              <h2 className="text-foreground mt-3 font-serif text-2xl leading-tight font-semibold tracking-[-0.01em] sm:text-4xl sm:leading-[48px]">
+              <h2 className="text-foreground mt-3 font-serif text-2xl leading-tight font-semibold tracking-[-0.01em] sm:text-4xl sm:leading-12">
                 Core Focus Areas
               </h2>
             </div>
-            <p className="text-fg-muted max-w-[360px] text-base leading-6">
+            <p className="text-fg-muted max-w-90 text-base leading-6">
               Value chains where women agripreneurs are building — and where
               iProduce Africa concentrates programmes and partnerships.
             </p>
@@ -37,7 +37,7 @@ export function CoreFocusSection({
             {valueChains.map((chain, index) => (
               <CarouselItem
                 key={chain.title}
-                className="basis-[252px] pl-4 sm:basis-[282px] sm:pl-6"
+                className="basis-63 pl-4 sm:basis-70 sm:pl-6"
               >
                 <MotionFade delay={index * 0.08} className="h-full">
                   <CoreFocusCard {...chain} />

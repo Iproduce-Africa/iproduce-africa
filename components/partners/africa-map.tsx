@@ -14,7 +14,7 @@ export function AfricaMap({ map, badge, className }: AfricaMapProps) {
   return (
     <div
       className={cn(
-        "relative mx-auto w-full max-w-[400px] sm:max-w-[460px] lg:w-[min(38vw,520px)] lg:max-w-none lg:shrink-0 xl:w-[min(38vw,580px)]",
+        "relative mx-auto w-full max-w-100 sm:max-w-115 lg:w-[min(38vw,520px)] lg:max-w-none lg:shrink-0 xl:w-[min(38vw,580px)]",
         className,
       )}
     >

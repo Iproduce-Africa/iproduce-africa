@@ -57,18 +57,18 @@ export function CtaSection({
       )}
     >
       <div className="max-w-8xl mx-auto w-full px-4 sm:px-6 lg:px-8 xl:px-10">
-        <div className="bg-forest-900 relative overflow-clip rounded-xl px-6 py-14 text-center text-white sm:px-10 sm:py-16 lg:px-16 lg:py-[72px]">
+        <div className="bg-forest-900 relative overflow-clip rounded-xl px-6 py-14 text-center text-white sm:px-10 sm:py-16 lg:px-16 lg:py-18">
           <DecorativeRing
             strokeWidth={10}
-            className="text-tangerine-500 -top-12 -right-10 size-[150px] md:hidden"
+            className="text-tangerine-500 -top-12 -right-10 size-37.5 md:hidden"
           />
           <DecorativeRing
             strokeWidth={10}
-            className="text-tangerine-500 top-1/2 -left-18 hidden size-[200px] -translate-y-1/2 md:block"
+            className="text-tangerine-500 top-1/2 -left-18 hidden size-50 -translate-y-1/2 md:block"
           />
           <DecorativeRing
             strokeWidth={10}
-            className="text-leaf-700 top-0 right-0 hidden size-[260px] translate-x-1/2 -translate-y-1/2 md:block"
+            className="text-leaf-700 top-0 right-0 hidden size-65 translate-x-1/2 -translate-y-1/2 md:block"
           />
 
           <Image
@@ -143,7 +143,7 @@ export function CtaSection({
               </span>
             </div>
 
-            <h2 className="mt-3 font-serif text-2xl leading-tight font-semibold tracking-[-0.01em] sm:text-4xl sm:leading-[48px]">
+            <h2 className="mt-3 font-serif text-2xl leading-tight font-semibold tracking-[-0.01em] sm:text-4xl sm:leading-12">
               {content.title}
             </h2>
 

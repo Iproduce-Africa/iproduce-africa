@@ -15,7 +15,7 @@ export function CoreFocusCard({
 }: CoreFocusCardProps) {
   return (
     <article className="group border-border h-full rounded-xl border bg-white p-4">
-      <div className="relative h-[228px] overflow-hidden rounded-xl sm:h-[280px]">
+      <div className="relative h-57 overflow-hidden rounded-xl sm:h-70">
         <Image
           src={image}
           alt={imageAlt}
@@ -26,7 +26,7 @@ export function CoreFocusCard({
         />
         <div className="absolute inset-0 bg-black/10" aria-hidden />
       </div>
-      <h3 className="text-foreground mt-3 font-serif text-lg leading-[26px] font-semibold">
+      <h3 className="text-foreground mt-3 font-serif text-lg leading-6.5 font-semibold">
         {title}
       </h3>
       <p className="text-muted-foreground mt-1 text-xs leading-4">

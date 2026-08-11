@@ -133,7 +133,7 @@ export function ContactIntroSection({
       </div>
 
       {/* Desktop: full-bleed image with left-weighted green overlay */}
-      <div className="relative hidden overflow-x-clip lg:block lg:min-h-[580px]">
+      <div className="relative hidden overflow-x-clip lg:block lg:min-h-145">
         <Image
           src={hero.image.src}
           alt={hero.image.alt}
@@ -152,7 +152,7 @@ export function ContactIntroSection({
         />
 
         <div className="max-w-8xl relative mx-auto w-full px-4 sm:px-6 lg:px-8 xl:px-10">
-          <div className="grid min-h-[580px] grid-cols-2">
+          <div className="grid min-h-145 grid-cols-2">
             <div className="flex flex-col justify-center py-16">
               <MotionFade>
                 <HeroCopy settings={settings} />
@@ -167,7 +167,7 @@ export function ContactIntroSection({
       <div className="max-w-8xl mx-auto w-full px-4 sm:px-6 lg:px-8 xl:px-10">
         <div className="lg:grid lg:grid-cols-2 lg:gap-x-14">
           <MotionFade className="pt-10 sm:pt-12 lg:col-start-1 lg:row-start-1 lg:pt-14">
-            <h2 className="text-foreground font-serif text-3xl leading-tight font-semibold tracking-[-0.01em] sm:text-4xl sm:leading-[48px]">
+            <h2 className="text-foreground font-serif text-3xl leading-tight font-semibold tracking-[-0.01em] sm:text-4xl sm:leading-12">
               {reachOut.title}
             </h2>
             <p className="text-fg-muted mt-4 max-w-lg text-base leading-7">
@@ -181,7 +181,7 @@ export function ContactIntroSection({
             <ul className="mt-8 flex flex-col gap-6 sm:mt-10">
               <li className="flex items-start gap-4">
                 <span className="bg-leaf-700 flex size-10 shrink-0 items-center justify-center rounded-full text-white">
-                  <Phone className="size-[18px]" aria-hidden />
+                  <Phone className="size-4.5" aria-hidden />
                 </span>
                 <div className="flex flex-col gap-1">
                   <span className="text-foreground text-sm font-semibold">
@@ -203,7 +203,7 @@ export function ContactIntroSection({
 
               <li className="flex items-start gap-4">
                 <span className="bg-leaf-700 flex size-10 shrink-0 items-center justify-center rounded-full text-white">
-                  <Mail className="size-[18px]" aria-hidden />
+                  <Mail className="size-4.5" aria-hidden />
                 </span>
                 <div className="flex flex-col gap-1">
                   <span className="text-foreground text-sm font-semibold">
@@ -220,7 +220,7 @@ export function ContactIntroSection({
 
               <li className="flex items-start gap-4">
                 <span className="bg-leaf-700 flex size-10 shrink-0 items-center justify-center rounded-full text-white">
-                  <MapPin className="size-[18px]" aria-hidden />
+                  <MapPin className="size-4.5" aria-hidden />
                 </span>
                 <div className="flex flex-col gap-1">
                   <span className="text-foreground text-sm font-semibold">

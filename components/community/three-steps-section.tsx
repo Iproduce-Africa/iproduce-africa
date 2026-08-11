@@ -32,7 +32,7 @@ export function ThreeStepsSection() {
                 >
                   <MotionFade
                     delay={index * 0.08}
-                    className="border-forest-700 bg-forest-800/60 flex h-full min-h-[168px] flex-1 flex-col gap-3 rounded-xl border p-5 sm:min-h-[180px] sm:p-6"
+                    className="border-forest-700 bg-forest-800/60 flex h-full min-h-42 flex-1 flex-col gap-3 rounded-xl border p-5 sm:min-h-45 sm:p-6"
                   >
                     <span className="text-tangerine-400 text-xs font-semibold tracking-[0.14em] uppercase">
                       {step.label}

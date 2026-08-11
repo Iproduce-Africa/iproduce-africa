@@ -19,10 +19,10 @@ export function ContactMapSection({
             src={map.embedUrl}
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
-            className="border-default h-[360px] w-full border-0 sm:h-[420px] lg:h-[480px]"
+            className="border-default h-90 w-full border-0 sm:h-105 lg:h-120"
           />
 
-          <div className="border-default absolute top-4 right-4 hidden max-w-[260px] rounded-xl border bg-white p-4 sm:top-5 sm:right-5 sm:block sm:max-w-xs sm:p-5">
+          <div className="border-default absolute top-4 right-4 hidden max-w-65 rounded-xl border bg-white p-4 sm:top-5 sm:right-5 sm:block sm:max-w-xs sm:p-5">
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0 flex-1">
                 <p className="text-foreground text-sm font-semibold sm:text-base">

@@ -30,5 +30,5 @@ export function ContactSocialIcon({
 }: ContactSocialIconProps) {
   const Icon = contactSocialIconMap[platform];
 
-  return <Icon aria-hidden className={cn("size-[18px]", className)} />;
+  return <Icon aria-hidden className={cn("size-4.5", className)} />;
 }

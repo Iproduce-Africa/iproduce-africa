@@ -24,7 +24,7 @@ export function LegalPageLayout({
       {/* Mobile/tablet: these are separate pages, not tabs — a "jump to document"
           switcher reads correctly, unlike a segmented tab bar. Sticky so it stays
           reachable while reading a long document. */}
-      <div className="border-default sticky top-[72px] z-30 border-b bg-white/95 backdrop-blur lg:hidden print:hidden">
+      <div className="border-default sticky top-18 z-30 border-b bg-white/95 backdrop-blur lg:hidden print:hidden">
         <div className="max-w-8xl mx-auto w-full px-4 py-3 sm:px-6">
           <LegalDocSwitcher />
         </div>

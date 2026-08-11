@@ -23,7 +23,7 @@ export function FeaturedArticlesSection({
           <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <EyebrowBadge>Featured article</EyebrowBadge>
-              <h2 className="text-foreground mt-3 font-serif text-2xl leading-tight font-semibold tracking-[-0.01em] sm:text-4xl sm:leading-[48px]">
+              <h2 className="text-foreground mt-3 font-serif text-2xl leading-tight font-semibold tracking-[-0.01em] sm:text-4xl sm:leading-12">
                 Latest about AgriBusiness
               </h2>
             </div>

@@ -11,7 +11,7 @@ export function BrowserMockup({ url, className }: BrowserMockupProps) {
   return (
     <div
       className={cn(
-        "bg-panel border-border h-[252px] w-[360px] overflow-hidden rounded-xl border",
+        "bg-panel border-border h-63 w-90 overflow-hidden rounded-xl border",
         "shadow-[0_24px_40px_-8px_rgb(15_20_10/0.16),0_8px_16px_-8px_rgb(15_20_10/0.08)]",
         className,
       )}
@@ -26,7 +26,7 @@ export function BrowserMockup({ url, className }: BrowserMockupProps) {
           <span className="size-2 rounded-full bg-[#28c840]" />
         </div>
 
-        <div className="bg-muted absolute top-1.5 left-1/2 h-4 w-[132px] -translate-x-1/2 rounded-md">
+        <div className="bg-muted absolute top-1.5 left-1/2 h-4 w-33 -translate-x-1/2 rounded-md">
           <p className="text-fg-subtle text-center text-[11px] leading-4">
             {url}
           </p>
@@ -41,7 +41,7 @@ export function BrowserMockup({ url, className }: BrowserMockupProps) {
             width={2595}
             height={1164}
             sizes="190px"
-            className="h-auto w-[190px] max-w-full object-contain"
+            className="h-auto w-47.5 max-w-full object-contain"
           />
         </div>
         <div aria-hidden className="bg-subtle h-4 shrink-0" />

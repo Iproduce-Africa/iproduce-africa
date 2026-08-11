@@ -53,11 +53,11 @@ export function ContentCard({
             {meta ? <Badge variant="meta">{meta}</Badge> : null}
           </div>
 
-          <h3 className="text-foreground group-hover:text-leaf-700 mt-3 font-serif text-lg leading-[26px] font-semibold transition-colors">
+          <h3 className="text-foreground group-hover:text-leaf-700 mt-3 font-serif text-lg leading-6.5 font-semibold transition-colors">
             {title}
           </h3>
           {description ? (
-            <p className="text-fg-muted mt-2 text-sm leading-[22px]">
+            <p className="text-fg-muted mt-2 text-sm leading-5.5">
               {description}
             </p>
           ) : null}

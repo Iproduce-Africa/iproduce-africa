@@ -30,7 +30,7 @@ export function WhyJoinServiceCard({
 }: WhyJoinServiceCardProps) {
   return (
     <article className="group border-border flex h-full flex-col rounded-xl border bg-white p-4">
-      <div className="relative h-[232px] overflow-hidden rounded-xl sm:h-[256px]">
+      <div className="relative h-58 overflow-hidden rounded-xl sm:h-64">
         <Image
           src={image}
           alt={imageAlt}
@@ -53,7 +53,7 @@ export function WhyJoinServiceCard({
         <Icon className="size-5" aria-hidden />
       </span>
 
-      <h3 className="text-foreground mt-3 font-serif text-lg leading-[26px] font-semibold">
+      <h3 className="text-foreground mt-3 font-serif text-lg leading-6.5 font-semibold">
         {title}
       </h3>
       <p className="text-fg-muted mt-2 text-sm leading-6">{description}</p>

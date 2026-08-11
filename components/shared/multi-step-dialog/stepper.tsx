@@ -86,7 +86,7 @@ export function MultiStepDialogStepper({
                   aria-hidden
                   className="flex min-w-4 flex-1 items-start pt-3 sm:min-w-8 sm:pt-3.5"
                 >
-                  <span className="bg-grey-200 relative h-0.5 w-full overflow-hidden rounded-full sm:h-[3px]">
+                  <span className="bg-grey-200 relative h-0.5 w-full overflow-hidden rounded-full sm:h-0.75">
                     <span
                       className={cn(
                         "bg-leaf-500 absolute inset-y-0 left-0 rounded-full transition-[width] duration-300 ease-out",

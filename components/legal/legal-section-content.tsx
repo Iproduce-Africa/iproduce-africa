@@ -3,7 +3,7 @@ import type { LegalSection } from "@/types/legal";
 function LegalTable({ table }: { table: NonNullable<LegalSection["table"]> }) {
   return (
     <div className="border-border mt-4 overflow-x-auto rounded-xl border">
-      <table className="w-full min-w-[480px] text-left text-sm">
+      <table className="w-full min-w-120 text-left text-sm">
         <thead>
           <tr className="bg-subtle">
             {table.headers.map((header) => (

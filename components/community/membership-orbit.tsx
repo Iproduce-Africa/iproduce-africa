@@ -26,7 +26,7 @@ function OrbitChip({
   const Icon = communityOrbitIcons[icon];
 
   return (
-    <div className="border-border bg-background flex w-max max-w-max shrink-0 items-center gap-2 rounded-full border py-[7px] pr-4 pl-2 whitespace-nowrap shadow-[0_1px_2px_0_rgb(15_20_10/0.06)]">
+    <div className="border-border bg-background flex w-max max-w-max shrink-0 items-center gap-2 rounded-full border py-1.75 pr-4 pl-2 whitespace-nowrap shadow-[0_1px_2px_0_rgb(15_20_10/0.06)]">
       <span
         className={cn(
           "flex size-7 shrink-0 items-center justify-center rounded-full",
@@ -92,7 +92,7 @@ export function MembershipOrbit({ orbit, className }: MembershipOrbitProps) {
         )}
 
         <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center">
-          <div className="relative flex size-[76px] items-center justify-center rounded-full bg-white shadow-[0_1px_2px_0_rgb(15_20_10/0.06)]">
+          <div className="relative flex size-19 items-center justify-center rounded-full bg-white shadow-[0_1px_2px_0_rgb(15_20_10/0.06)]">
             <DecorativeRing
               strokeWidth={2.5}
               className="text-tangerine-500 inset-0 size-full"

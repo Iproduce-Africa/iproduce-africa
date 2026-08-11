@@ -84,7 +84,7 @@ export function AcademySpotlightSection({
             <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
               <div>
                 <EyebrowBadge>Academy spotlight</EyebrowBadge>
-                <h2 className="text-foreground mt-3 font-serif text-2xl leading-tight font-semibold tracking-[-0.01em] sm:text-4xl sm:leading-[48px]">
+                <h2 className="text-foreground mt-3 font-serif text-2xl leading-tight font-semibold tracking-[-0.01em] sm:text-4xl sm:leading-12">
                   Explore Ideas for the agripreneur.
                 </h2>
                 <ButtonLink
@@ -100,7 +100,7 @@ export function AcademySpotlightSection({
 
               <TabsList
                 aria-label="Academy categories"
-                className="h-[40px] min-h-[40px] w-full scrollbar-none flex-nowrap justify-start gap-2 overflow-x-auto bg-transparent p-0 pb-1 [-ms-overflow-style:none] sm:w-fit sm:flex-wrap sm:overflow-visible sm:pb-0 [&::-webkit-scrollbar]:hidden"
+                className="h-10 min-h-10 w-full scrollbar-none flex-nowrap justify-start gap-2 overflow-x-auto bg-transparent p-0 pb-1 [-ms-overflow-style:none] sm:w-fit sm:flex-wrap sm:overflow-visible sm:pb-0 [&::-webkit-scrollbar]:hidden"
               >
                 {tabs.map((tab) => {
                   const Icon = tab.icon;
@@ -109,7 +109,7 @@ export function AcademySpotlightSection({
                     <TabsTrigger
                       key={tab.id}
                       value={tab.id}
-                      className="focus-visible:ring-leaf-400 data-[state=active]:bg-leaf-600 data-active:bg-leaf-600 bg-muted hover:bg-muted/70 text-foreground inline-flex h-9 min-h-[36px] flex-none items-center gap-1 rounded-full px-4 text-[13px] font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none data-active:text-white data-active:shadow-none data-[state=active]:text-white data-[state=active]:shadow-none sm:h-8 sm:min-h-[32px] sm:px-3"
+                      className="focus-visible:ring-leaf-400 data-[state=active]:bg-leaf-600 data-active:bg-leaf-600 bg-muted hover:bg-muted/70 text-foreground inline-flex h-9 min-h-9 flex-none items-center gap-1 rounded-full px-4 text-[13px] font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none data-active:text-white data-active:shadow-none data-[state=active]:text-white data-[state=active]:shadow-none sm:h-8 sm:min-h-8 sm:px-3"
                     >
                       <Icon className="size-3.5" />
                       {tab.label}

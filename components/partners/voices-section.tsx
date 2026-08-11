@@ -42,7 +42,7 @@ export function VoicesSection({ voices, partners }: VoicesSectionProps) {
     <section className="bg-subtle relative overflow-clip py-14 sm:py-16 lg:py-20">
       <DecorativeRing
         strokeWidth={5}
-        className="text-tangerine-300 top-0 right-0 hidden size-[320px] translate-x-[60%] -translate-y-1/2 md:block xl:size-[380px]"
+        className="text-tangerine-300 top-0 right-0 hidden size-80 translate-x-[60%] -translate-y-1/2 md:block xl:size-95"
       />
       <div className="max-w-8xl relative mx-auto w-full px-4 sm:px-6 lg:px-8 xl:px-10">
         <div
@@ -62,7 +62,7 @@ export function VoicesSection({ voices, partners }: VoicesSectionProps) {
           >
             <MotionFade>
               <EyebrowBadge>{eyebrow}</EyebrowBadge>
-              <h2 className="text-foreground mt-3 font-serif text-2xl leading-tight font-semibold tracking-[-0.01em] sm:text-4xl sm:leading-[48px]">
+              <h2 className="text-foreground mt-3 font-serif text-2xl leading-tight font-semibold tracking-[-0.01em] sm:text-4xl sm:leading-12">
                 {title}
               </h2>
             </MotionFade>
@@ -73,7 +73,7 @@ export function VoicesSection({ voices, partners }: VoicesSectionProps) {
                   <CarouselContent>
                     {voices.map((item) => (
                       <CarouselItem key={item.id} className="basis-full">
-                        <article className="elevation-1 relative flex h-full min-h-[300px] flex-col overflow-hidden rounded-md bg-white p-5 sm:p-9">
+                        <article className="elevation-1 relative flex h-full min-h-75 flex-col overflow-hidden rounded-md bg-white p-5 sm:p-9">
                           <Quote
                             className="text-fg-subtle/5 pointer-events-none absolute top-5 left-5 size-14 -rotate-180 sm:top-6 sm:left-6 sm:size-16"
                             aria-hidden

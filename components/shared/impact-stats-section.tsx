@@ -30,7 +30,7 @@ function StatCard({
       initial={reduceMotion ? false : { opacity: 0, y: 24 }}
       animate={start ? { opacity: 1, y: 0 } : undefined}
       transition={{ duration: 0.6, delay, ease: [0.22, 1, 0.36, 1] }}
-      className="border-border flex min-h-[180px] flex-col rounded-xl border bg-white p-5 sm:min-h-[220px] sm:p-8"
+      className="border-border flex min-h-45 flex-col rounded-xl border bg-white p-5 sm:min-h-55 sm:p-8"
     >
       <p className="text-fg-muted text-[10px] leading-4 font-semibold tracking-[0.16em] uppercase sm:text-[11px] sm:tracking-[0.18em]">
         {stat.label}
@@ -83,7 +83,7 @@ export function ImpactStatsSection({
           <EyebrowBadge className="justify-center">
             {headerEyebrow}
           </EyebrowBadge>
-          <h2 className="text-foreground mt-3 font-serif text-2xl leading-tight font-semibold tracking-[-0.01em] sm:text-4xl sm:leading-[48px]">
+          <h2 className="text-foreground mt-3 font-serif text-2xl leading-tight font-semibold tracking-[-0.01em] sm:text-4xl sm:leading-12">
             {headerTitle}
           </h2>
           <p className="text-fg-muted mx-auto mt-4 max-w-2xl text-base leading-6">

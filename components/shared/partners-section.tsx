@@ -15,7 +15,7 @@ export function PartnersSection({ partners }: PartnersSectionProps) {
         <MotionFade>
           <div className="text-center">
             <EyebrowBadge className="justify-center">Our partners</EyebrowBadge>
-            <h2 className="text-foreground mt-3 font-serif text-2xl leading-tight font-semibold tracking-[-0.01em] sm:text-4xl sm:leading-[48px]">
+            <h2 className="text-foreground mt-3 font-serif text-2xl leading-tight font-semibold tracking-[-0.01em] sm:text-4xl sm:leading-12">
               Trusted by Partners across the Ecosystem
             </h2>
             <p className="text-fg-muted mx-auto mt-4 max-w-2xl text-base leading-6">
@@ -33,7 +33,7 @@ export function PartnersSection({ partners }: PartnersSectionProps) {
               {partners.map((partner) => (
                 <div
                   key={partner.id}
-                  className="border-border/60 bg-panel flex h-16 w-[180px] items-center justify-center rounded-xl border px-6 sm:h-20 sm:w-[240px] sm:px-8"
+                  className="border-border/60 bg-panel flex h-16 w-45 items-center justify-center rounded-xl border px-6 sm:h-20 sm:w-60 sm:px-8"
                 >
                   <PartnerLogo partner={partner} />
                 </div>

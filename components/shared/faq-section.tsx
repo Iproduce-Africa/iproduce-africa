@@ -42,14 +42,14 @@ function FaqAccordion({ items }: { items: readonly FaqItem[] }) {
           <AccordionItem
             key={`${faq.category}-${faq.question}`}
             value={`faq-${index}`}
-            className="border-border data-[state=open]:bg-leaf-subtle border-b transition-all data-[state=closed]:px-4 data-[state=closed]:py-5 data-[state=open]:rounded-xl data-[state=open]:border-b-0 data-[state=open]:px-4 data-[state=open]:pt-5 data-[state=open]:pb-5 sm:data-[state=closed]:px-6 sm:data-[state=closed]:py-[22px] sm:data-[state=open]:px-6 sm:data-[state=open]:pt-6 sm:data-[state=open]:pb-6"
+            className="border-border data-[state=open]:bg-leaf-subtle border-b transition-all data-[state=closed]:px-4 data-[state=closed]:py-5 data-[state=open]:rounded-xl data-[state=open]:border-b-0 data-[state=open]:px-4 data-[state=open]:pt-5 data-[state=open]:pb-5 sm:data-[state=closed]:px-6 sm:data-[state=closed]:py-5.5 sm:data-[state=open]:px-6 sm:data-[state=open]:pt-6 sm:data-[state=open]:pb-6"
           >
             <AccordionPrimitive.Header className="flex">
               <AccordionPrimitive.Trigger className="group/faq-trigger focus-visible:ring-leaf-400 flex w-full items-center gap-3 rounded-md text-left outline-none focus-visible:ring-2 sm:gap-5">
                 <span className="text-tangerine-400 w-8 shrink-0 font-serif text-lg font-semibold sm:w-9">
                   {number}
                 </span>
-                <span className="text-foreground flex-1 font-serif text-xl leading-7 font-semibold sm:text-lg sm:leading-[26px]">
+                <span className="text-foreground flex-1 font-serif text-xl leading-7 font-semibold sm:text-lg sm:leading-6.5">
                   {faq.question}
                 </span>
                 <span className="text-foreground border-grey-300 group-data-[state=open]/faq-trigger:bg-forest-600 flex size-10 shrink-0 items-center justify-center rounded-full border bg-white transition-colors group-data-[state=open]/faq-trigger:border-transparent group-data-[state=open]/faq-trigger:text-white sm:size-9">
@@ -91,9 +91,9 @@ export function FaqSection({
     <section id="faq" className="bg-subtle py-14 sm:py-16 lg:py-20">
       <div className="max-w-8xl mx-auto w-full px-4 sm:px-6 lg:px-8 xl:px-10">
         <MotionFade className="flex flex-col gap-10 sm:gap-14 lg:flex-row lg:gap-20">
-          <div className="max-w-[380px] shrink-0">
+          <div className="max-w-95 shrink-0">
             <EyebrowBadge>{content.eyebrow}</EyebrowBadge>
-            <h2 className="text-foreground mt-3 font-serif text-2xl leading-tight font-semibold tracking-[-0.01em] sm:text-4xl sm:leading-[48px]">
+            <h2 className="text-foreground mt-3 font-serif text-2xl leading-tight font-semibold tracking-[-0.01em] sm:text-4xl sm:leading-12">
               {heading}
             </h2>
             <p className="text-fg-muted mt-4 text-base leading-6">

@@ -18,7 +18,7 @@ export function PartnerLogo({ partner, className }: PartnerLogoProps) {
   const image = showFallback ? (
     <span
       className={cn(
-        "text-fg-subtle inline-flex h-9 max-w-[12rem] items-center text-xs font-semibold tracking-wide uppercase sm:h-10 lg:h-12",
+        "text-fg-subtle inline-flex h-9 max-w-48 items-center text-xs font-semibold tracking-wide uppercase sm:h-10 lg:h-12",
         className,
       )}
     >

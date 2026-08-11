@@ -24,7 +24,7 @@ export function ReadingProgress({ className }: ReadingProgressProps) {
   return (
     <div
       className={cn(
-        "bg-grey-200 pointer-events-none absolute inset-x-0 bottom-0 z-10 h-[3px]",
+        "bg-grey-200 pointer-events-none absolute inset-x-0 bottom-0 z-10 h-0.75",
         className,
       )}
       aria-hidden

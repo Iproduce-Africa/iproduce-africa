@@ -26,7 +26,7 @@ function SocialCard({ social }: { social: SiteSocialLink }) {
   const cardContent = (
     <>
       <span className="bg-leaf-900/80 text-leaf-300 inline-flex size-11 items-center justify-center rounded-xl">
-        <SocialIcon platform={social.platform} className="size-[18px]" />
+        <SocialIcon platform={social.platform} className="size-4.5" />
       </span>
       <span className="mt-6 flex items-end justify-between gap-4">
         <span className="font-serif text-2xl leading-none font-semibold text-white sm:text-[28px]">
@@ -81,7 +81,7 @@ export function StayConnectedSection({
               <EyebrowBadge className="justify-center">
                 {homeContent.stayConnected.eyebrow}
               </EyebrowBadge>
-              <h2 className="mt-3 font-serif text-3xl leading-tight font-semibold tracking-[-0.01em] text-white sm:text-4xl sm:leading-[48px]">
+              <h2 className="mt-3 font-serif text-3xl leading-tight font-semibold tracking-[-0.01em] text-white sm:text-4xl sm:leading-12">
                 {homeContent.stayConnected.title}
               </h2>
               <p className="mx-auto mt-4 max-w-2xl text-base leading-6 text-white/70">
