@@ -12,72 +12,47 @@ import {
   withPublicFormEnvelope,
 } from "@/schemas/public-form";
 
-const membershipAboutShape = {
+const membershipApplicationShape = {
   fullName: requiredTrimmedText(2, "Please share your full name"),
-  country: z.string().min(1, "Pick your country"),
-  email: emailSchema,
   phone: internationalPhoneSchema,
+  email: z.union([z.literal(""), emailSchema]),
+  country: z.string().min(1, "Pick your country"),
+  state: z.string().optional(),
+  category: z.string().min(1, "Pick a category"),
+  categoryDescription: z.string().optional(),
 };
 
-const membershipWorkShape = {
-  organisation: requiredTrimmedText(2, "Organisation is required"),
-  sector: z.string().min(1, "Pick a sector"),
-  sectorOther: z.string().optional(),
-  reason: requiredTrimmedText(10, "Tell us briefly why you want to join"),
-};
-
-const membershipRoleShape = {
-  role: z.string().min(1, "Pick a role"),
-  roleOther: z.string().optional(),
-};
-
-function refineSectorOther(
-  data: { sector: string; sectorOther?: string },
+function refineMembershipLocationAndCategory(
+  data: {
+    country: string;
+    state?: string;
+    category: string;
+    categoryDescription?: string;
+  },
   ctx: z.RefinementCtx,
 ) {
+  if (data.country === "NG" && !data.state?.trim()) {
+    ctx.addIssue({
+      code: "custom",
+      path: ["state"],
+      message: "Please select your state",
+    });
+  }
+
   requireOtherDetail(ctx, {
-    selectedValue: data.sector,
+    selectedValue: data.category,
     otherValue: OTHER_OPTION_VALUE,
-    detailValue: data.sectorOther,
-    path: "sectorOther",
-    message: "Please specify your sector",
+    detailValue: data.categoryDescription,
+    path: "categoryDescription",
+    message: "Please describe what you do",
   });
 }
 
-function refineRoleOther(
-  data: { role: string; roleOther?: string },
-  ctx: z.RefinementCtx,
-) {
-  requireOtherDetail(ctx, {
-    selectedValue: data.role,
-    otherValue: OTHER_OPTION_VALUE,
-    detailValue: data.roleOther,
-    path: "roleOther",
-    message: "Please specify your role",
-  });
-}
-
-/** Inline page form — includes role. */
 export const membershipApplicationSchema = z
-  .object({
-    ...membershipAboutShape,
-    ...membershipWorkShape,
-    ...membershipRoleShape,
-  })
-  .superRefine((data, ctx) => {
-    refineSectorOther(data, ctx);
-    refineRoleOther(data, ctx);
-  });
+  .object(membershipApplicationShape)
+  .superRefine(refineMembershipLocationAndCategory);
 
-/** Dialog wizard — About you + Your work (no role field). */
-export const membershipApplicationDialogSchema = z
-  .object({
-    ...membershipAboutShape,
-    ...membershipWorkShape,
-  })
-  .superRefine((data, ctx) => {
-    refineSectorOther(data, ctx);
-  });
+export const membershipApplicationDialogSchema = membershipApplicationSchema;
 
 export type MembershipApplicationValues = z.infer<
   typeof membershipApplicationSchema
@@ -89,68 +64,41 @@ export type MembershipApplicationDialogValues = z.infer<
 
 export const membershipApplicationDefaultValues: MembershipApplicationValues = {
   fullName: "",
-  organisation: "",
-  role: "",
-  roleOther: "",
-  country: "",
-  sector: "",
-  sectorOther: "",
   email: "",
   phone: "",
-  reason: "",
+  country: "NG",
+  state: "",
+  category: "",
+  categoryDescription: "",
 };
 
-export const membershipApplicationDialogDefaultValues: MembershipApplicationDialogValues =
-  {
-    fullName: "",
-    organisation: "",
-    country: "",
-    sector: "",
-    sectorOther: "",
-    email: "",
-    phone: "",
-    reason: "",
-  };
+export const membershipApplicationDialogDefaultValues =
+  membershipApplicationDefaultValues;
 
-export const membershipApplicationDialogStepKeys = [
-  "about",
-  "work",
-  "review",
-] as const;
+export const membershipApplicationDialogStepKeys = ["application"] as const;
 
 export type MembershipApplicationDialogStepKey =
   (typeof membershipApplicationDialogStepKeys)[number];
-
-const membershipAboutStepSchema = z.object(membershipAboutShape);
-
-const membershipWorkStepSchema = z
-  .object(membershipWorkShape)
-  .superRefine(refineSectorOther);
 
 export const membershipApplicationDialogStepSchemas: Record<
   MembershipApplicationDialogStepKey,
   z.ZodTypeAny
 > = {
-  about: membershipAboutStepSchema,
-  work: membershipWorkStepSchema,
-  review: membershipApplicationDialogSchema,
+  application: membershipApplicationDialogSchema,
 };
 
 export const membershipApplicationDialogStepFields: Record<
   MembershipApplicationDialogStepKey,
   (keyof MembershipApplicationDialogValues)[]
 > = {
-  about: ["fullName", "country", "email", "phone"],
-  work: ["organisation", "sector", "sectorOther", "reason"],
-  review: [
+  application: [
     "fullName",
-    "country",
-    "email",
     "phone",
-    "organisation",
-    "sector",
-    "sectorOther",
-    "reason",
+    "email",
+    "country",
+    "state",
+    "category",
+    "categoryDescription",
   ],
 };
 

@@ -24,6 +24,11 @@ All public forms post to one of six API routes. Each route uses
 6. Check the route's declared provider environment.
 7. Run the route-specific delivery handler.
 
+Membership adds an Airtable write inside its handler before Resend delivery.
+The client sees success only after the Airtable record and internal
+notification succeed. Airtable is membership-only; Mailchimp remains
+newsletter-only.
+
 Operational forms use Resend: the internal notification is the load-bearing
 record and the submitter receipt is best-effort. Newsletter uses Mailchimp:
 member state is preserved, new contacts enter `pending`, and the website source
@@ -40,6 +45,7 @@ a redeploy because the browser bundle reads it.
 | Resend    | `RESEND_API_KEY`, `EMAIL_FROM`                                                                                                  | Dedicated iProduce project key and verified `info@...` sender                           |
 | Inboxes   | `CONTACT_TO_EMAIL`, `PARTNERS_TO_EMAIL`, `COMMUNITY_TO_EMAIL`, `ACADEMY_TO_EMAIL`                                               | Confirm with client; all can share `info@...` until routing is separated                |
 | Mailchimp | `MAILCHIMP_API_KEY`, `MAILCHIMP_SERVER_PREFIX`, `MAILCHIMP_AUDIENCE_ID`                                                         | Client-owned account; Production only unless a separate Preview audience is intentional |
+| Airtable  | `AIRTABLE_PAT`, `AIRTABLE_BASE_ID`, `AIRTABLE_TABLE_NAME`                                                                       | Client-owned `Membership Registrations` base; `Registrations` table; server-only PAT    |
 | Turnstile | `NEXT_PUBLIC_TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY`                                                                        | Environment-specific widget pair; public site key in browser, secret key on server      |
 | Upstash   | `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN`                                                                            | Required when `VERCEL_ENV=production`; forms fail closed without them                   |
 | Vercel    | `NEXT_PUBLIC_SITE_URL`, `EMAIL_ASSETS_BASE_URL`; Vercel injects `VERCEL_ENV`, `VERCEL_URL`, and `VERCEL_PROJECT_PRODUCTION_URL` | Match the active origin; switch both URL vars after custom-domain DNS                   |
@@ -125,6 +131,7 @@ Run these after the production redeploy:
 | Partner inquiry       | Internal email to `PARTNERS_TO_EMAIL`; submitter receipt best-effort                                                             |
 | Become partner dialog | Internal email to `PARTNERS_TO_EMAIL`; submitter receipt best-effort                                                             |
 | Community form/dialog | Internal email to `COMMUNITY_TO_EMAIL`; source distinguishes page vs dialog                                                      |
+| Membership Airtable   | One record in client-owned `Membership Registrations` → `Registrations` before success; no automatic historical import           |
 | Academy registration  | Internal email to `ACADEMY_TO_EMAIL`; server resolves course/webinar title                                                       |
 | Newsletter            | New contact enters `pending`, receives confirmation, gains `Website newsletter`; repeat copy and hosted rejoin link stay generic |
 | Turnstile missing     | UI says verification is unavailable; API fails closed with `503` if reached                                                      |
@@ -133,6 +140,13 @@ Run these after the production redeploy:
 | Honeypot filled       | API returns success; no email sends                                                                                              |
 | Rate limit exceeded   | API returns `429` with `Retry-After`; no email sends                                                                             |
 | Missing provider env  | API returns `503`; Vercel logs name the missing env key                                                                          |
+
+Before the membership smoke test, confirm the client-owned Airtable schema is
+ready: `Category` contains every final website category including `Other`, and
+the `Form Source` select contains exactly `Page` and `Dialog`. The website PAT
+only needs `data.records:write`; it cannot create missing select options. A
+422 `INVALID_MULTIPLE_CHOICE_OPTIONS` response identifies a missing option in
+the Airtable field configuration.
 
 For failure tests, use preview/staging where possible so production lead capture
 is not interrupted.

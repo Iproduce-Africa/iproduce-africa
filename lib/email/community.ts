@@ -22,18 +22,20 @@ export async function sendCommunityApplicationEmails(
     subject: notification.subject,
     html: notification.html,
     text: notification.text,
-    replyTo: input.email,
+    ...(input.email ? { replyTo: input.email } : {}),
   });
 
   if (!notificationResult.sent) return notificationResult;
 
-  const receipt = await buildCommunityApplicationReceiptEmail(input);
-  await sendEmailQuietly({
-    to: input.email,
-    subject: receipt.subject,
-    html: receipt.html,
-    text: receipt.text,
-  });
+  if (input.email) {
+    const receipt = await buildCommunityApplicationReceiptEmail(input);
+    await sendEmailQuietly({
+      to: input.email,
+      subject: receipt.subject,
+      html: receipt.html,
+      text: receipt.text,
+    });
+  }
 
   return { sent: true };
 }

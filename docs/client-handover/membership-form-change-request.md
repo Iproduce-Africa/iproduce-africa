@@ -1,7 +1,7 @@
 # Membership Form Change Request
 
-**Review:** 10 August 2026  
-**Status:** Approved direction; implementation pending category sign-off  
+**Review:** 10 August 2026
+**Status:** Approved direction; implementation and category verification pending
 **Source:** Recorded client handover review and `iproduce-africa-commercial-proposal.pdf`
 
 ## Agreed user experience
@@ -44,6 +44,31 @@ Because email is optional, internal notifications must handle a missing email
 without a broken `mailto:` link or `replyTo`. A submitter receipt may be sent
 only when an email address is provided. The success state must not promise an
 email receipt to every applicant.
+
+## Airtable registration record
+
+Membership registrations are stored in the client-owned Airtable base
+`Membership Registrations`, table `Registrations`. The website creates one
+record through `POST /api/community/application` before showing success. The
+record contains Full Name, Phone Number, optional Email, Country, conditional
+State, Category, conditional Category Description, Form Source, and Submitted
+At.
+
+The server reads `AIRTABLE_PAT`, `AIRTABLE_BASE_ID`, and
+`AIRTABLE_TABLE_NAME=Registrations`. The PAT is never stored in this repository,
+chat, workbook, or client-facing documentation. Airtable failures return the
+existing generic delivery error and do not show success. Existing Resend
+notifications remain; Mailchimp is newsletter-only. Historical email
+registrations are not imported.
+
+`Category` and `Form Source` are controlled select fields in the client-owned
+table. Before testing submissions, add every final website category, including
+`Other`, to `Category`, and add exactly `Page` and `Dialog` to `Form Source`.
+The website PAT is restricted to `data.records:write`; it must write records but
+must not create or alter Airtable field options. An
+`INVALID_MULTIPLE_CHOICE_OPTIONS` response means an option is missing from the
+table configuration and should be fixed in Airtable, not by exposing broader
+PAT permissions or changing the API payload contract.
 
 ## Scope and pricing record
 

@@ -14,7 +14,10 @@ export const PUBLIC_FORM_RATE_LIMIT_ERROR =
   "Too many submissions from this connection. Please wait a few minutes and try again.";
 
 export type SubmitPublicFormResult =
-  | { success: true }
+  | {
+      success: true;
+      communityChannels?: { whatsapp?: string; telegram?: string };
+    }
   | { success: false; error: string; status: number };
 
 export async function submitPublicForm(
@@ -40,10 +43,20 @@ export async function submitPublicForm(
   const payload = (await response.json().catch(() => null)) as {
     success?: boolean;
     error?: string;
+    communityChannels?: unknown;
   } | null;
 
   if (response.ok && payload?.success) {
-    return { success: true };
+    return {
+      success: true,
+      communityChannels:
+        payload && typeof payload.communityChannels === "object"
+          ? (payload.communityChannels as {
+              whatsapp?: string;
+              telegram?: string;
+            })
+          : undefined,
+    };
   }
 
   if (response.status === 429) {

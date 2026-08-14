@@ -2,6 +2,18 @@
 
 Use this as the quick checkpoint list across shared sections and public pages.
 
+## Membership registration change
+
+- [x] Shared one-page membership form and membership-only Turnstile exception
+- [x] Airtable write to client-owned `Membership Registrations` / `Registrations`
+- [x] Optional-email Resend notification and conditional receipt
+- [x] Sanity-managed WhatsApp/Telegram success links and empty-link fallback
+- [x] Local formatting, lint, typecheck, build, schema, API, Airtable, and email tests
+- [x] Responsive DOM rendering checked at mobile (390px), tablet (768px), and desktop (1440px)
+- [ ] Pre-seed client-owned Airtable select options for all final categories and `Page`/`Dialog`
+- [ ] Interactive browser submission QA, Vercel env setup, and live Airtable smoke test
+- [ ] Obtain Toby's final category list and record sign-off before production
+
 ## Shared
 
 - [x] Navbar spec and implementation documented against current approved screenshots
@@ -53,14 +65,14 @@ Use this as the quick checkpoint list across shared sections and public pages.
 
 ## 10 August 2026 review — membership and technical handover
 
-- [ ] Implement the approved membership-form change request in
+- [x] Implement the approved membership-form change request in
       `docs/agent-prompts/iproduce-membership-form-change.md`: one page, full
       name, phone, optional email, country defaulting to Nigeria, conditional
       Nigerian state, and client-approved category.
-- [ ] Remove organisation, sector, role, reason, the review step, and the
+- [x] Remove organisation, sector, role, reason, the review step, and the
       membership-form Turnstile dependency only; retain honeypot and Upstash
       rate limiting.
-- [ ] Show the editable Sanity community link on the post-submit success state.
+- [x] Show the editable Sanity community link on the post-submit success state.
 - [ ] Obtain Toby's final category list and record sign-off before production.
 - [ ] Create and test client-owned GitHub, Vercel, Cloudflare, and Upstash
       accounts using `dev@iproduceafrica.com`; invite Hassan as collaborator.

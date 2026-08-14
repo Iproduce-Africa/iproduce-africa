@@ -83,7 +83,8 @@ submission idempotency remains a separate delivery-reliability decision.
 - Mailchimp / Brevo campaign tooling
 - Subscriber database or Resend Audiences sync
 - CRM, ticketing, or admin dashboard for submissions
-- Storing submissions in a database
+- Storing submissions in a database for forms other than the approved
+  membership Airtable registration record
 
 ## Rate limiting (implemented)
 
@@ -190,15 +191,15 @@ auth, audit logging, Prisma, or admin stack.
 
 All schemas live in `schemas/`. All UI wired to API routes via `usePublicFormSubmit`.
 
-| Form                         | UI entry                                                             | Schema                                         | API route                                                 | Internal email             | Submitter receipt | Spam protection      |
-| ---------------------------- | -------------------------------------------------------------------- | ---------------------------------------------- | --------------------------------------------------------- | -------------------------- | ----------------- | -------------------- |
-| Contact                      | `components/contact/contact-form.tsx`                                | `schemas/contact.ts`                           | `POST /api/contact`                                       | Yes → `CONTACT_TO_EMAIL`   | Yes               | Turnstile + honeypot |
-| Partner inquiry (page)       | `components/partners/inquiry-form.tsx`                               | `schemas/partners.ts` → `partnerInquirySchema` | `POST /api/partners/inquiry`                              | Yes → `PARTNERS_TO_EMAIL`  | Yes               | Turnstile + honeypot |
-| Become partner (dialog)      | `components/partners/become-partner-dialog.tsx`                      | `becomePartnerSchema`                          | `POST /api/partners/become-partner`                       | Yes → `PARTNERS_TO_EMAIL`  | Yes               | Turnstile + honeypot |
-| Community application (page) | `components/community/application-form.tsx`                          | `membershipApplicationSchema`                  | `POST /api/community/application`                         | Yes → `COMMUNITY_TO_EMAIL` | Yes               | Turnstile + honeypot |
-| Community dialog             | `components/community/membership-application-dialog.tsx`             | `membershipApplicationDialogSchema`            | `POST /api/community/application` with `source: "dialog"` | Yes → `COMMUNITY_TO_EMAIL` | Yes               | Turnstile + honeypot |
-| Academy registration         | `components/academy/registration/academy-registration-dialog.tsx`    | `academyRegistrationSubmitSchema`              | `POST /api/academy/register`                              | Yes → `ACADEMY_TO_EMAIL`   | Yes               | Turnstile + honeypot |
-| Newsletter                   | `components/shared/newsletter-signup-form.tsx`, footer, blog sidebar | `schemas/newsletter.ts`                        | `POST /api/newsletter`                                    | No — Mailchimp audience    | Mailchimp opt-in  | Turnstile + honeypot |
+| Form                         | UI entry                                                             | Schema                                         | API route                                                 | Internal email             | Submitter receipt | Spam protection                                                |
+| ---------------------------- | -------------------------------------------------------------------- | ---------------------------------------------- | --------------------------------------------------------- | -------------------------- | ----------------- | -------------------------------------------------------------- |
+| Contact                      | `components/contact/contact-form.tsx`                                | `schemas/contact.ts`                           | `POST /api/contact`                                       | Yes → `CONTACT_TO_EMAIL`   | Yes               | Turnstile + honeypot                                           |
+| Partner inquiry (page)       | `components/partners/inquiry-form.tsx`                               | `schemas/partners.ts` → `partnerInquirySchema` | `POST /api/partners/inquiry`                              | Yes → `PARTNERS_TO_EMAIL`  | Yes               | Turnstile + honeypot                                           |
+| Become partner (dialog)      | `components/partners/become-partner-dialog.tsx`                      | `becomePartnerSchema`                          | `POST /api/partners/become-partner`                       | Yes → `PARTNERS_TO_EMAIL`  | Yes               | Turnstile + honeypot                                           |
+| Community application (page) | `components/community/application-form.tsx`                          | `membershipApplicationSchema`                  | `POST /api/community/application`                         | Yes → `COMMUNITY_TO_EMAIL` | Conditional       | Honeypot; membership-only Turnstile exception; Airtable record |
+| Community dialog             | `components/community/membership-application-dialog.tsx`             | `membershipApplicationDialogSchema`            | `POST /api/community/application` with `source: "dialog"` | Yes → `COMMUNITY_TO_EMAIL` | Conditional       | Honeypot; membership-only Turnstile exception; Airtable record |
+| Academy registration         | `components/academy/registration/academy-registration-dialog.tsx`    | `academyRegistrationSubmitSchema`              | `POST /api/academy/register`                              | Yes → `ACADEMY_TO_EMAIL`   | Yes               | Turnstile + honeypot                                           |
+| Newsletter                   | `components/shared/newsletter-signup-form.tsx`, footer, blog sidebar | `schemas/newsletter.ts`                        | `POST /api/newsletter`                                    | No — Mailchimp audience    | Mailchimp opt-in  | Turnstile + honeypot                                           |
 
 ### Academy registration note
 

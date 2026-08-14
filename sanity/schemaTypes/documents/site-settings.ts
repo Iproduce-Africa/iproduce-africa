@@ -93,7 +93,7 @@ export const siteSettings = defineType({
       name: "telegramUrl",
       title: "Telegram community URL",
       description:
-        "Used by the Telegram card on the Community page and the Telegram icon on the Contact page. It is not shown in the footer. Leave blank to show Coming soon on Community and hide the Contact link.",
+        "Used by the Telegram card on the Community page, the Telegram icon on the Contact page, and the membership application success state. It is not shown in the footer. Leave blank to show Coming soon on Community, hide the Contact link, and hide the membership success button.",
       type: "url",
       group: "social",
     }),
@@ -101,7 +101,7 @@ export const siteSettings = defineType({
       name: "whatsappUrl",
       title: "WhatsApp community URL",
       description:
-        "Used by the WhatsApp card on the Community page and the WhatsApp icon on the Contact page. It is not shown in the footer. Leave blank to show Coming soon on Community and hide the Contact link.",
+        "Used by the WhatsApp card on the Community page, the WhatsApp icon on the Contact page, and the membership application success state. It is not shown in the footer. Leave blank to show Coming soon on Community, hide the Contact link, and hide the membership success button.",
       type: "url",
       group: "social",
     }),

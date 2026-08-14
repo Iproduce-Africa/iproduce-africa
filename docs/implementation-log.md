@@ -3,6 +3,64 @@
 Keep this log short. It exists so Nabeel, Codex, Cursor, Claude, or any future
 agent can continue work without depending on chat history.
 
+## 14 August 2026 — membership form copy polish
+
+Refined the membership form copy without changing its fields or behavior:
+clarified the community invitation, marked email as optional, made the phone
+and category prompts more direct, tightened the consent note, and standardized
+the submit action as `Submit application`.
+
+## 14 August 2026 — membership success dialog visual restoration
+
+Restored the pre-review-removal success treatment for the shared membership
+form: compact title bar, centered dashed leaf check, serif success heading,
+restrained copy, and themed button actions. The review step remains removed.
+WhatsApp and Telegram actions now use the same visual system and render only
+when their Sanity-managed links are present; the no-link fallback remains
+text-only. Verified the updated Community dialog shell in the local browser.
+
+## 14 August 2026 — Airtable select-option diagnosis
+
+The first real membership submission reached the client-owned Airtable base and
+table, then returned HTTP 422 `INVALID_MULTIPLE_CHOICE_OPTIONS` because the
+controlled `Category` field did not contain the submitted `Farmers` option. The
+website PAT is intentionally restricted to `data.records:write`, so it cannot
+create Airtable select options. Documented the required client-side setup:
+pre-seed every final website category, including `Other`, plus `Page` and
+`Dialog` in `Form Source`, before the live smoke test. The applicant-facing
+error remains generic while the server log retains Airtable's safe field/type
+diagnostic.
+
+## 13 August 2026 — membership UI and edge-case audit
+
+Refined the dialog composition to remove the nested card treatment and excess
+padding, removed stale wizard/review contracts, normalized empty Sanity channel
+links, and reran formatting, lint, typecheck, tests, and production build.
+Local responsive DOM rendering was checked at 390px, 768px, and 1440px; browser
+click transport remained unreliable, so interactive modal and live-provider
+smoke tests remain release gates. The local suite now has 71 passing tests.
+
+## 13 August 2026 — membership Airtable integration in progress
+
+Started the approved membership change: one-page shared form, conditional
+Nigeria state and category description, membership-only Turnstile bypass,
+optional-email Resend handling, and a server-only Airtable writer. Airtable is
+the client-owned canonical registration record in the `Membership
+Registrations` / `Registrations` table; Mailchimp remains newsletter-only and
+historical email registrations are not imported. Local Airtable payload,
+failure, and membership-schema tests were added. Final category labels, Vercel
+environment setup,
+live Airtable submission, and responsive browser QA remain open. Email-specific
+tests now cover missing-email notification delivery without `replyTo` or a
+receipt, plus the supplied-email receipt path. Internal email country values
+now use the same readable labels as Airtable.
+
+The first local Airtable submission reached the client base/table but returned
+HTTP 422. The writer now preserves Airtable's redacted field/type explanation
+in server logs while retaining the generic applicant-facing error; verify the
+exact Category and Form Source single-select options against the final client
+category list before retrying.
+
 ## 10 August 2026 review — handover decision and membership change request
 
 Reviewed the recorded client handover meeting and the signed commercial

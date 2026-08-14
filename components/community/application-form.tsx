@@ -1,19 +1,16 @@
 "use client";
 
-import { CheckCircle2 } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useForm, useWatch } from "react-hook-form";
 
+import { MembershipApplicationSuccess } from "@/components/community/membership-application-success";
 import {
   ComboboxFormField,
   PhoneFormField,
   SelectFormField,
-  TextareaFormField,
   TextFormField,
 } from "@/components/shared/form-fields";
 import { FormSubmitButton } from "@/components/shared/form-submit-button";
-import { PublicFormSecurityFields } from "@/components/shared/public-form-security-fields";
-import { Button } from "@/components/ui/button";
 import { Form } from "@/components/ui/form";
 import {
   countryComboboxCopy,
@@ -22,7 +19,9 @@ import {
 import { usePublicFormSubmit } from "@/hooks/use-public-form-submit";
 import { asFormResolver } from "@/lib/forms/as-form-resolver";
 import { withPublicFormSecurity } from "@/lib/forms/public-form-defaults";
+import { cn } from "@/lib/utils";
 import {
+  communityDialogApplicationClientSchema,
   communityPageApplicationClientSchema,
   membershipApplicationDefaultValues,
   type MembershipApplicationValues,
@@ -30,103 +29,131 @@ import {
 import type { PublicFormEnvelope } from "@/schemas/public-form";
 import type { MembershipApplicationFormContent } from "@/types/community";
 
-type CommunityPageClientValues = MembershipApplicationValues &
-  PublicFormEnvelope & { source: "page" };
+type Source = "page" | "dialog";
+type MembershipClientValues = MembershipApplicationValues &
+  PublicFormEnvelope & { source: Source };
 
 type MembershipApplicationFormProps = {
   content: MembershipApplicationFormContent;
+  source?: Source;
+  submitLabel?: string;
+  onClose?: () => void;
+  communityChannels?: { whatsapp?: string; telegram?: string };
+  surface?: "card" | "plain";
 };
 
 export function MembershipApplicationForm({
   content,
+  source = "page",
+  submitLabel = content.submitLabel,
+  onClose,
+  communityChannels,
+  surface = "card",
 }: MembershipApplicationFormProps) {
   const [submitted, setSubmitted] = useState(false);
+  const [channels, setChannels] = useState(communityChannels);
   const otherValue = content.otherOptionValue;
-  const {
-    isSubmitting,
-    submitError,
-    turnstileResetNonce,
-    bumpTurnstileReset,
-    submit,
-  } = usePublicFormSubmit("/api/community/application", {
-    successToast: content.successTitle,
-  });
-
-  const form = useForm<CommunityPageClientValues>({
-    resolver: asFormResolver<CommunityPageClientValues>(
-      communityPageApplicationClientSchema,
+  const form = useForm<MembershipClientValues>({
+    resolver: asFormResolver<MembershipClientValues>(
+      source === "page"
+        ? communityPageApplicationClientSchema
+        : communityDialogApplicationClientSchema,
     ),
     defaultValues: withPublicFormSecurity({
       ...membershipApplicationDefaultValues,
-      source: "page" as const,
+      source,
     }),
     mode: "onBlur",
   });
+  const country = useWatch({ control: form.control, name: "country" });
+  const category = useWatch({ control: form.control, name: "category" });
+  const { isSubmitting, submitError, submit } = usePublicFormSubmit(
+    "/api/community/application",
+    { successToast: content.successTitle, skipTurnstile: true },
+  );
 
-  const watchedRole = useWatch({ control: form.control, name: "role" });
-  const watchedSector = useWatch({ control: form.control, name: "sector" });
+  useEffect(() => {
+    if (country !== "NG") form.setValue("state", "");
+  }, [country, form]);
 
-  async function onSubmit(values: CommunityPageClientValues) {
-    const result = await submit({ ...values, source: "page" });
+  useEffect(() => {
+    if (category !== otherValue) form.setValue("categoryDescription", "");
+  }, [category, form, otherValue]);
+
+  async function onSubmit(values: MembershipClientValues) {
+    const result = await submit({ ...values, source });
     if (result.success) {
+      setChannels(result.communityChannels);
       setSubmitted(true);
     }
   }
 
-  function handleSendAnother() {
+  function reset() {
     form.reset(
-      withPublicFormSecurity({
-        ...membershipApplicationDefaultValues,
-        source: "page" as const,
-      }),
+      withPublicFormSecurity({ ...membershipApplicationDefaultValues, source }),
     );
-    bumpTurnstileReset();
     setSubmitted(false);
+    setChannels(communityChannels);
   }
 
   if (submitted) {
+    const hasChannel = Boolean(channels?.whatsapp || channels?.telegram);
+
+    if (surface === "plain") {
+      return (
+        <MembershipApplicationSuccess
+          title={content.title}
+          successTitle={content.successTitle}
+          description={
+            hasChannel
+              ? content.successDescription
+              : content.successNoChannelsDescription
+          }
+          sendAnotherLabel={content.sendAnotherLabel}
+          channels={channels}
+          onReset={reset}
+          onClose={onClose}
+        />
+      );
+    }
+
     return (
-      <div
-        role="status"
-        aria-live="polite"
-        className="border-default flex flex-col items-start gap-4 rounded-xl border bg-white p-7 sm:p-9"
-      >
-        <span className="bg-leaf-subtle text-leaf-700 flex size-12 items-center justify-center rounded-full">
-          <CheckCircle2 className="size-6" aria-hidden />
-        </span>
-        <div className="flex flex-col gap-2">
-          <h3 className="text-foreground font-serif text-xl font-semibold sm:text-2xl">
-            {content.successTitle}
-          </h3>
-          <p className="text-fg-muted text-base leading-7">
-            {content.successDescription}
-          </p>
-        </div>
-        <Button
-          type="button"
-          variant="link"
-          onClick={handleSendAnother}
-          className="text-leaf-700 h-auto p-0 text-sm font-semibold"
-        >
-          {content.sendAnotherLabel}
-        </Button>
-      </div>
+      <MembershipApplicationSuccess
+        title={content.title}
+        successTitle={content.successTitle}
+        description={
+          hasChannel
+            ? content.successDescription
+            : content.successNoChannelsDescription
+        }
+        sendAnotherLabel={content.sendAnotherLabel}
+        channels={channels}
+        onReset={reset}
+        onClose={onClose}
+        framed
+      />
     );
   }
 
   return (
-    <div className="border-default elevation-2 rounded-xl bg-white p-6 sm:p-8 lg:p-10">
+    <div
+      className={cn(
+        "bg-white",
+        surface === "card"
+          ? "border-default elevation-2 rounded-xl p-6 sm:p-8 lg:p-10"
+          : "p-6 sm:p-8",
+      )}
+    >
       <div className="flex flex-col gap-1.5">
         <h3 className="text-foreground font-serif text-xl font-semibold sm:text-2xl">
           {content.title}
         </h3>
         <p className="text-fg-muted text-sm">{content.note}</p>
       </div>
-
       <Form {...form}>
         <form
           onSubmit={form.handleSubmit(onSubmit)}
-          className="mt-6 flex flex-col gap-5 sm:mt-7"
+          className="mt-5 flex flex-col gap-4"
           noValidate
         >
           <TextFormField
@@ -135,30 +162,20 @@ export function MembershipApplicationForm({
             placeholder={content.placeholders.fullName}
             autoComplete="name"
           />
-
           <div className="grid gap-4 sm:grid-cols-2 sm:gap-5">
+            <PhoneFormField
+              control={form.control}
+              name="phone"
+              placeholder={content.placeholders.phone}
+            />
             <TextFormField
               control={form.control}
-              name="organisation"
-              placeholder={content.placeholders.organisation}
-              autoComplete="organization"
-            />
-            <SelectFormField
-              control={form.control}
-              name="role"
-              placeholder={content.placeholders.role}
-              options={content.options.roles}
+              name="email"
+              type="email"
+              placeholder={content.placeholders.email}
+              autoComplete="email"
             />
           </div>
-
-          {watchedRole === otherValue ? (
-            <TextFormField
-              control={form.control}
-              name="roleOther"
-              placeholder={content.placeholders.roleOther}
-            />
-          ) : null}
-
           <div className="grid gap-4 sm:grid-cols-2 sm:gap-5">
             <ComboboxFormField
               control={form.control}
@@ -169,64 +186,52 @@ export function MembershipApplicationForm({
               emptyMessage={countryComboboxCopy.emptyMessage}
               emptyHint={countryComboboxCopy.emptyHint}
             />
-            <SelectFormField
-              control={form.control}
-              name="sector"
-              placeholder={content.placeholders.sector}
-              options={content.options.sectors}
-            />
+            {country === "NG" ? (
+              <SelectFormField
+                control={form.control}
+                name="state"
+                placeholder={content.placeholders.state}
+                options={content.options.states}
+              />
+            ) : (
+              <div aria-hidden />
+            )}
           </div>
-
-          {watchedSector === otherValue ? (
+          <SelectFormField
+            control={form.control}
+            name="category"
+            placeholder={content.placeholders.category}
+            options={content.options.categories}
+          />
+          {category === otherValue ? (
             <TextFormField
               control={form.control}
-              name="sectorOther"
-              placeholder={content.placeholders.sectorOther}
+              name="categoryDescription"
+              placeholder={content.placeholders.categoryDescription}
             />
           ) : null}
-
-          <div className="grid gap-4 sm:grid-cols-2 sm:gap-5">
-            <TextFormField
-              control={form.control}
-              name="email"
-              type="email"
-              placeholder={content.placeholders.email}
-              autoComplete="email"
-            />
-            <PhoneFormField
-              control={form.control}
-              name="phone"
-              placeholder={content.placeholders.phone}
-            />
-          </div>
-
-          <TextareaFormField
-            control={form.control}
-            name="reason"
-            placeholder={content.placeholders.reason}
+          <input
+            {...form.register("hpField")}
+            type="text"
+            tabIndex={-1}
+            autoComplete="off"
+            aria-hidden
+            className="pointer-events-none absolute left-[-9999px] h-0 w-0 opacity-0"
           />
-
-          <PublicFormSecurityFields
-            control={form.control}
-            resetNonce={turnstileResetNonce}
-          />
-
           {submitError ? (
             <p className="text-destructive text-sm" role="alert">
               {submitError}
             </p>
           ) : null}
-
           <FormSubmitButton
             isSubmitting={isSubmitting}
-            label={content.submitLabel}
+            label={submitLabel}
             showArrow
             variant="green"
-            size="lg"
+            size="md"
             fullWidth
             className="mt-2"
           />
-
           <p className="text-fg-subtle text-center text-xs leading-5">
             {content.consentText}
           </p>

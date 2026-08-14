@@ -22,7 +22,8 @@ type HandlePublicFormPostOptions<T extends z.ZodTypeAny> = {
   schema: T;
   requiredEnvNames: readonly string[];
   rateLimitRoute: PublicFormRateLimitRoute;
-  handler: (data: z.infer<T>) => Promise<void>;
+  handler: (data: z.infer<T>) => Promise<Record<string, unknown> | void>;
+  skipTurnstile?: boolean;
 };
 
 function logPublicFormConfigIssue(message: string) {
@@ -47,6 +48,7 @@ export async function handlePublicFormPost<T extends z.ZodTypeAny>({
   requiredEnvNames,
   rateLimitRoute,
   handler,
+  skipTurnstile = false,
 }: HandlePublicFormPostOptions<T>) {
   try {
     const rateLimitResult = await checkPublicFormRateLimit(
@@ -104,10 +106,12 @@ export async function handlePublicFormPost<T extends z.ZodTypeAny>({
       turnstileToken?: string;
     };
 
-    const verification = await verifyTurnstileToken({
-      token: data.turnstileToken ?? "",
-      ip: getClientIp(request) ?? undefined,
-    });
+    const verification = skipTurnstile
+      ? { success: true as const }
+      : await verifyTurnstileToken({
+          token: data.turnstileToken ?? "",
+          ip: getClientIp(request) ?? undefined,
+        });
 
     if (!verification.success) {
       const isConfigIssue = verification.reason === "not_configured";
@@ -147,9 +151,9 @@ export async function handlePublicFormPost<T extends z.ZodTypeAny>({
       );
     }
 
-    await handler(parsed.data);
+    const response = await handler(parsed.data);
 
-    return NextResponse.json({ success: true });
+    return NextResponse.json({ success: true, ...(response ?? {}) });
   } catch (error) {
     if (
       error instanceof Error &&

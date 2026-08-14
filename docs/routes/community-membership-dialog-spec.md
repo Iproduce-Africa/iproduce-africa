@@ -2,11 +2,10 @@
 
 ## Status
 
-Baseline shipped 2026-06-19. The 10 August 2026 client review approved a
-lower-friction change request: replace the membership wizard with one page and
-use the existing success panel as the post-submit state. The baseline remains
-in the current checkout until the change request is implemented and verified;
-do not mark the new field/security/link behaviour complete before that work.
+The 10 August 2026 client review approved replacing the membership wizard with
+one page and using a compact success state. Implementation is in progress;
+browser, live Airtable, Vercel environment, and final category verification
+remain release gates.
 
 ## Purpose
 
@@ -16,6 +15,10 @@ single page with full name, phone, optional email, country, conditional
 Nigerian state, and a client-approved category. POSTs continue to use
 `/api/community/application` with the existing source values. The success
 state may expose the existing Sanity-managed WhatsApp/Telegram community link.
+Each successful application is also written to the client-owned Airtable
+`Membership Registrations` base, `Registrations` table, before success is
+shown. Airtable is the canonical registration record; Resend remains internal
+notification and Mailchimp remains newsletter-only.
 
 ## Trigger points
 
@@ -24,18 +27,15 @@ state may expose the existing Sanity-managed WhatsApp/Telegram community link.
 | Hero primary CTA         | `CommunityHeroSection`      | Opens dialog                                   |
 | Apply banner green CTA   | `CommunityApplyBanner`      | Opens dialog                                   |
 | Apply banner outline CTA | `CommunityApplyBanner`      | Scroll link to `#member-benefits`              |
-| Inline form (section 10) | `MembershipApplicationForm` | Full single-page form with role field          |
+| Inline form (section 10) | `MembershipApplicationForm` | Shared one-page membership form                |
 | Bottom CTA green button  | `CtaSection`                | Opens dialog via `action: "membership-dialog"` |
 
-## Wizard steps
+## One-page fields
 
-1. **About you** — `fullName`, `country` (+ Other specify), `email`, `phone` (2×2 grid on sm+)
-2. **Your work** — `organisation`, `sector` (+ Other specify), `reason` textarea
-3. **Review** — read-only summary card (avatar initials, name + organisation,
-   dynamic **sector** badge top-right from the selected sector, five detail
-   fields, why-join quote). No static persona badge; no duplicate sector chip row.
-
-No `role` field in the dialog (design omission). Inline form still collects role.
+`fullName`, `phone`, optional `email`, `country` (default Nigeria), conditional
+Nigerian `state`, `category`, and conditional `categoryDescription` for
+`Other`. Organisation, sector, role, reason-for-joining, and the review step
+are removed.
 
 ## Approved follow-up
 
@@ -46,29 +46,31 @@ No `role` field in the dialog (design omission). Inline form still collects role
 - Make the receipt conditional on an optional email address.
 - Reuse `siteSettings.telegramUrl` and `siteSettings.whatsappUrl` for the
   post-submit community action; do not add duplicate Sanity fields.
+- Hide either link when its Sanity field is empty. Show a friendly phone
+  follow-up message when both are empty.
+- Keep `AIRTABLE_PAT`, `AIRTABLE_BASE_ID`, and `AIRTABLE_TABLE_NAME` server-only
+  and do not import historical email registrations automatically.
 - When `Other` is selected in the category field, reveal a short required
   description field and hide/clear it when another category is selected.
 
 ## Reuse map
 
-| Piece                    | Location                                                      | Notes                                                       |
-| ------------------------ | ------------------------------------------------------------- | ----------------------------------------------------------- |
-| Shell / stepper / footer | `components/shared/multi-step-dialog/*`                       | Same as Become Partner; flex footer + mobile submit spinner |
-| Form fields              | `components/shared/form-fields.tsx`                           | Text, Select, Phone, Textarea                               |
-| Schema                   | `schemas/community.ts`                                        | `membershipApplicationDialogSchema` + per-step maps         |
-| Content                  | `content/community.ts` → `application.dialog`                 | Steps, labels, success copy, next steps                     |
-| Types                    | `types/community.ts`                                          | `MembershipApplicationDialogContent`                        |
-| Review UI                | `components/community/membership-application-review-step.tsx` | Bespoke review card                                         |
-| Dialog                   | `components/community/membership-application-dialog.tsx`      | Orchestrates wizard                                         |
+| Piece       | Location                                                 | Notes                                                     |
+| ----------- | -------------------------------------------------------- | --------------------------------------------------------- |
+| Form shell  | `components/community/application-form.tsx`              | Shared by inline and dialog entry points                  |
+| Form fields | `components/shared/form-fields.tsx`                      | Text, Select, Phone, Textarea                             |
+| Schema      | `schemas/community.ts`                                   | Shared membership schema with page/dialog source wrappers |
+| Content     | `content/community.ts` → `application.form`              | Labels, options, and success copy                         |
+| Types       | `types/community.ts`                                     | Shared form and dialog contracts                          |
+| Dialog      | `components/community/membership-application-dialog.tsx` | Compact modal wrapper; no review step                     |
 
 ## Success state
 
-Extended shared `MultiStepDialogSuccessPanel` supports optional `nextSteps[]`
-(three numbered items in leaf-50 box). Description uses
-`{firstName}` template from submitted `fullName`.
-
-Demo copy removed — live success copy from `content/community.ts`. Turnstile on
-review step; honeypot on all steps.
+The shared form changes to a compact success state after Airtable and Resend
+complete. It shows each configured Sanity community link independently, hides
+empty links, and uses a friendly phone follow-up message when both are absent.
+Membership keeps the honeypot but intentionally omits Turnstile; other public
+forms retain both controls.
 
 ## Verification
 
@@ -79,19 +81,19 @@ pnpm format && pnpm lint && pnpm typecheck && pnpm build
 Browser:
 
 - Open dialog from hero + both apply banners
-- Step 1 → 2 → 3 navigation; Back works
-- Other → specify on country/sector
-- Review reflects entered values
-- Submit → success with three next steps + Done / Explore the Academy
+- One-page fields render in both entry points
+- Nigeria → state required; another country → state hidden
+- Other category → description required
+- Submit → success with zero, one, or two Sanity-managed community links
 - Inline form at `#membership-application` still works independently
 
 ## Checklist
 
-- [x] Three-step dialog implemented
-- [x] Review step matches screenshot structure
-- [x] Success panel with next steps
+- [x] Shared one-page form wired for inline and dialog entry points
+- [x] Review step removed from membership
+- [x] Compact success state with conditional Sanity links
 - [x] Hero + apply banner triggers wired
-- [x] Schema split (dialog vs inline form)
+- [x] Shared membership schema with page/dialog source values
 - [x] Content in `content/community.ts`
-- [x] Wire dialog to real submission endpoint (later phase)
+- [x] Wire dialog to real submission endpoint
 - [x] Bottom CTA opens dialog through shared CTA action handling

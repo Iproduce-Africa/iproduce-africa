@@ -94,8 +94,10 @@ rate-limit behaviour.
   may still use them.
 - Prefer one shared membership schema/content model so inline and dialog flows
   cannot drift.
-- Do not add a database, draft-saving system, CRM, SMS integration, or new
+- Do not add draft-saving, CRM, SMS integration, or new
   authentication flow.
+- Airtable is the approved client-owned registration store for membership only;
+  Mailchimp remains newsletter-only.
 - Do not expose secrets, Turnstile keys, Upstash tokens, or environment values.
 
 ## Verification
@@ -111,7 +113,8 @@ pnpm build
 
 Also perform browser QA at 390px, tablet, and desktop widths:
 
-- Both membership entry points show the same six-field form.
+- Both membership entry points show the same one-page form and write one
+  canonical Airtable registration before success.
 - Nigeria defaults correctly and state appears/disappears correctly.
 - Email blank and email supplied both submit safely.
 - No Turnstile widget or Turnstile failure blocks membership submission.

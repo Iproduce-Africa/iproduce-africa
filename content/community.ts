@@ -1,9 +1,65 @@
-import { partnersPageContent } from "@/content/partners";
+import { countryOptions } from "@/content/countries";
 import { placeholderImages } from "@/lib/placeholder-images";
 import { OTHER_OPTION_VALUE } from "@/schemas/constants";
 import type { CommunityPageContent } from "@/types/community";
 
-const inquiryOptions = partnersPageContent.inquiry.form.options;
+const nigerianStates = [
+  "Abia",
+  "Adamawa",
+  "Akwa Ibom",
+  "Anambra",
+  "Bauchi",
+  "Bayelsa",
+  "Benue",
+  "Borno",
+  "Cross River",
+  "Delta",
+  "Ebonyi",
+  "Edo",
+  "Ekiti",
+  "Enugu",
+  "Federal Capital Territory",
+  "Gombe",
+  "Imo",
+  "Jigawa",
+  "Kaduna",
+  "Kano",
+  "Katsina",
+  "Kebbi",
+  "Kogi",
+  "Kwara",
+  "Lagos",
+  "Nasarawa",
+  "Niger",
+  "Ogun",
+  "Ondo",
+  "Osun",
+  "Oyo",
+  "Plateau",
+  "Rivers",
+  "Sokoto",
+  "Taraba",
+  "Yobe",
+  "Zamfara",
+].map((label) => ({ value: label, label }));
+
+// Temporary source pending the final client category list. These labels match
+// the approved Community “Who should join?” audience language.
+const membershipCategories = [
+  "Farmers",
+  "Input Suppliers",
+  "Processors",
+  "Logistics Providers",
+  "Traders & Retailers",
+  "Investors",
+  "Women in Agriculture",
+  "Youth Agripreneurs",
+  "Agribusiness Organisations",
+  OTHER_OPTION_VALUE,
+].map((label) => ({
+  value: label === OTHER_OPTION_VALUE ? OTHER_OPTION_VALUE : label,
+  label: label === OTHER_OPTION_VALUE ? "Other" : label,
+}));
 
 export const communityPageContent = {
   hero: {
@@ -387,103 +443,35 @@ export const communityPageContent = {
     ],
     form: {
       title: "Membership application",
-      note: "All fields are required. Takes about two minutes.",
-      submitLabel: "Join our Community",
+      note: "Tell us a little about yourself and join Africa’s growing agribusiness community.",
+      submitLabel: "Submit application",
       consentText:
-        "By applying you agree to receive community updates and event invitations by email.",
+        "We’ll use these details only to follow up on your membership application.",
       successTitle: "Application sent",
       successDescription:
         "Thanks for applying to join the iProduce community. Our team will review your application and follow up within five working days.",
+      successNoChannelsDescription:
+        "Thanks for applying to join the iProduce community. Our team will follow up using the phone number you provided.",
       sendAnotherLabel: "Submit another application",
       otherOptionValue: OTHER_OPTION_VALUE,
       placeholders: {
         fullName: "Full name",
-        organisation: "Organisation",
-        role: "Role",
-        roleOther: "Specify role",
         country: "Country",
-        sector: "Sector",
-        sectorOther: "Specify sector",
-        email: "Email",
+        state: "State",
+        category: "Category",
+        categoryDescription: "Tell us what you do",
+        email: "Email (optional)",
         phone: "Phone",
-        reason: "Why do you want to join?",
       },
       options: {
-        roles: inquiryOptions.roles,
-        countries: inquiryOptions.countries,
-        sectors: inquiryOptions.sectors,
+        countries: countryOptions,
+        states: nigerianStates,
+        categories: membershipCategories,
       },
     },
     dialog: {
       title: "Membership application",
-      continueLabel: "Continue",
-      backLabel: "Back",
-      submitLabel: "Apply for Membership",
-      otherOptionValue: OTHER_OPTION_VALUE,
-      steps: {
-        about: {
-          label: "About you",
-          title: "First, about you",
-          description: "So we know who's joining and how to reach you.",
-          placeholders: {
-            fullName: "Full name",
-            country: "Country",
-            email: "Email",
-            phone: "Phone",
-          },
-        },
-        work: {
-          label: "Your work",
-          title: "Now, your work",
-          description:
-            "This helps us connect you with the right people and opportunities.",
-          placeholders: {
-            organisation: "Organisation",
-            sector: "Sector",
-            sectorOther: "Specify sector",
-            reason: "Why do you want to join?",
-          },
-        },
-        review: {
-          label: "Review",
-          title: "Review your application",
-          description:
-            "Check everything looks right before sending it to our team.",
-          whyJoinLabel: "Why join",
-          reviewFields: [
-            { key: "fullName", label: "Full name" },
-            { key: "country", label: "Country" },
-            { key: "email", label: "Email" },
-            { key: "phone", label: "Phone" },
-            { key: "organisation", label: "Organisation" },
-          ],
-        },
-      },
-      success: {
-        title: "Application received",
-        descriptionTemplate:
-          "Thanks, {firstName}. Your application is with our team — here's what happens next.",
-        doneLabel: "Done",
-        secondaryLabel: "Explore the Academy",
-        secondaryHref: "/academy",
-        nextSteps: [
-          {
-            title: "Confirmation email — shortly",
-            description:
-              "A receipt of your application may arrive in your inbox shortly.",
-          },
-          {
-            title: "Review — within 5 working days",
-            description:
-              "Our team reviews your application and may reach out with a question.",
-          },
-          {
-            title: "Welcome & community invite",
-            description:
-              "On approval, you'll receive your welcome pack and an invite to the member community.",
-          },
-        ],
-      },
+      submitLabel: "Submit application",
     },
   },
   faqs: {

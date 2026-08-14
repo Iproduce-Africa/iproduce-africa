@@ -16,10 +16,14 @@ import {
 
 type UsePublicFormSubmitOptions = {
   successToast?: string;
+  skipTurnstile?: boolean;
 };
 
 type PublicFormSubmitResult =
-  | { success: true }
+  | {
+      success: true;
+      communityChannels?: { whatsapp?: string; telegram?: string };
+    }
   | { success: false; error: string };
 
 export function usePublicFormSubmit(
@@ -47,7 +51,7 @@ export function usePublicFormSubmit(
       const token =
         typeof body.turnstileToken === "string" ? body.turnstileToken : "";
 
-      if (isTurnstileRequiredInProduction()) {
+      if (!options?.skipTurnstile && isTurnstileRequiredInProduction()) {
         setSubmitError(PUBLIC_FORM_VERIFICATION_UNAVAILABLE_ERROR);
         return {
           success: false as const,
@@ -55,7 +59,12 @@ export function usePublicFormSubmit(
         };
       }
 
-      if (siteKey && !isTurnstileBypassedLocally() && !token) {
+      if (
+        !options?.skipTurnstile &&
+        siteKey &&
+        !isTurnstileBypassedLocally() &&
+        !token
+      ) {
         setSubmitError(PUBLIC_FORM_VERIFICATION_ERROR);
         bumpTurnstileReset();
         return {
@@ -82,7 +91,10 @@ export function usePublicFormSubmit(
           }
 
           bumpTurnstileReset();
-          return { success: true as const };
+          return {
+            success: true as const,
+            communityChannels: result.communityChannels,
+          };
         } finally {
           setIsSubmitting(false);
           inFlightSubmitRef.current = null;

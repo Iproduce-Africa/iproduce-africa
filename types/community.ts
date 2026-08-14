@@ -111,74 +111,28 @@ export type MembershipApplicationFormContent = {
   consentText: string;
   successTitle: string;
   successDescription: string;
+  successNoChannelsDescription: string;
   sendAnotherLabel: string;
   otherOptionValue: string;
   placeholders: {
     fullName: string;
-    organisation: string;
-    role: string;
-    roleOther: string;
     country: string;
-    sector: string;
-    sectorOther: string;
+    state: string;
+    category: string;
+    categoryDescription: string;
     email: string;
     phone: string;
-    reason: string;
   };
   options: {
-    roles: readonly MembershipApplicationFormOption[];
     countries: readonly MembershipApplicationFormOption[];
-    sectors: readonly MembershipApplicationFormOption[];
+    states: readonly MembershipApplicationFormOption[];
+    categories: readonly MembershipApplicationFormOption[];
   };
-};
-
-export type MembershipApplicationDialogStepContent = {
-  label: string;
-  title: string;
-  description: string;
-};
-
-export type MembershipApplicationDialogReviewField = {
-  key: "fullName" | "country" | "email" | "phone" | "organisation" | "sector";
-  label: string;
 };
 
 export type MembershipApplicationDialogContent = {
   title: string;
-  continueLabel: string;
-  backLabel: string;
   submitLabel: string;
-  otherOptionValue: string;
-  steps: {
-    about: MembershipApplicationDialogStepContent & {
-      placeholders: {
-        fullName: string;
-        country: string;
-        email: string;
-        phone: string;
-      };
-    };
-    work: MembershipApplicationDialogStepContent & {
-      placeholders: {
-        organisation: string;
-        sector: string;
-        sectorOther: string;
-        reason: string;
-      };
-    };
-    review: MembershipApplicationDialogStepContent & {
-      whyJoinLabel: string;
-      reviewFields: readonly MembershipApplicationDialogReviewField[];
-    };
-  };
-  success: {
-    title: string;
-    descriptionTemplate: string;
-    doneLabel: string;
-    secondaryLabel: string;
-    secondaryHref: string;
-    nextSteps: readonly { title: string; description: string }[];
-  };
 };
 
 export type MembershipApplicationContent = {
