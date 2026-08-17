@@ -452,6 +452,10 @@ export const communityPageContent = {
         "Thanks for applying to join the iProduce community. Our team will review your application and follow up within five working days.",
       successNoChannelsDescription:
         "Thanks for applying to join the iProduce community. Our team will follow up using the phone number you provided.",
+      duplicateTitle: "Application already received",
+      duplicateDescription:
+        "We already have an application associated with this phone number. Our team will follow up using the phone number you provided.",
+      duplicateResetLabel: "Review your details",
       sendAnotherLabel: "Submit another application",
       otherOptionValue: OTHER_OPTION_VALUE,
       placeholders: {

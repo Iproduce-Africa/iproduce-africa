@@ -15,6 +15,10 @@ type MembershipApplicationSuccessProps = {
   title: string;
   successTitle: string;
   description: string;
+  duplicate: boolean;
+  duplicateTitle: string;
+  duplicateDescription: string;
+  duplicateResetLabel: string;
   sendAnotherLabel: string;
   channels?: CommunityChannels;
   onReset: () => void;
@@ -26,6 +30,10 @@ export function MembershipApplicationSuccess({
   title,
   successTitle,
   description,
+  duplicate,
+  duplicateTitle,
+  duplicateDescription,
+  duplicateResetLabel,
   sendAnotherLabel,
   channels,
   onReset,
@@ -68,17 +76,17 @@ export function MembershipApplicationSuccess({
           <Check className="size-8" strokeWidth={2.5} />
         </span>
         <h3 className="text-foreground mt-6 font-serif text-xl font-semibold sm:text-2xl">
-          {successTitle}
+          {duplicate ? duplicateTitle : successTitle}
         </h3>
         <p className="text-fg-muted mt-3 max-w-lg text-sm leading-6 sm:text-base">
-          {description}
+          {duplicate ? duplicateDescription : description}
         </p>
 
         {channelLinks.length > 0 ? (
           <div className="mt-6 flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
             {channelLinks.map((link, index) => (
               <Button
-                key={link.href}
+                key={link.label}
                 asChild
                 variant={index === 0 ? "green" : "green-outline"}
                 size="sm"
@@ -104,15 +112,27 @@ export function MembershipApplicationSuccess({
               Close
             </Button>
           ) : null}
-          <Button
-            type="button"
-            variant="green-outline"
-            size="sm"
-            onClick={onReset}
-            className="w-full px-6 sm:w-auto sm:px-8"
-          >
-            {sendAnotherLabel}
-          </Button>
+          {!duplicate ? (
+            <Button
+              type="button"
+              variant="green-outline"
+              size="sm"
+              onClick={onReset}
+              className="w-full px-6 sm:w-auto sm:px-8"
+            >
+              {sendAnotherLabel}
+            </Button>
+          ) : !onClose ? (
+            <Button
+              type="button"
+              variant="green-outline"
+              size="sm"
+              onClick={onReset}
+              className="w-full px-6 sm:w-auto sm:px-8"
+            >
+              {duplicateResetLabel}
+            </Button>
+          ) : null}
         </div>
       </div>
     </motion.div>

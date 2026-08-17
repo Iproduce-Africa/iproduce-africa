@@ -2,7 +2,10 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 vi.mock("server-only", () => ({}));
 
-import { createMembershipAirtableRecord } from "@/lib/airtable/membership";
+import {
+  createMembershipAirtableRecord,
+  hasRecentMembershipDuplicate,
+} from "@/lib/airtable/membership";
 
 const input = {
   fullName: "Amina Yusuf",
@@ -29,6 +32,188 @@ describe("createMembershipAirtableRecord", () => {
         .mockResolvedValue(
           new Response(JSON.stringify({ id: "rec-test" }), { status: 200 }),
         ),
+    );
+  });
+
+  it("finds a recent duplicate using normalized phone and name values", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue(
+        new Response(
+          JSON.stringify({
+            records: [
+              {
+                fields: {
+                  "Full Name": "Amina-Yusuf",
+                  "Phone Number": "+234 801 234 5678",
+                  "Submitted At": "2026-08-13T10:00:00.000Z",
+                },
+              },
+            ],
+          }),
+          { status: 200 },
+        ),
+      ),
+    );
+
+    await expect(
+      hasRecentMembershipDuplicate({
+        fullName: "  Amina Yusuf ",
+        phone: "+2348012345678",
+        now: new Date("2026-08-14T10:00:00.000Z"),
+      }),
+    ).resolves.toBe(true);
+
+    const [url, init] = vi.mocked(fetch).mock.calls[0] as [string, RequestInit];
+    expect(url).toContain("pageSize=100");
+    expect(url).toContain("fields%5B%5D=Full+Name");
+    expect(url).toContain("sort%5B0%5D%5Bfield%5D=Submitted+At");
+    expect(url).toContain("sort%5B0%5D%5Bdirection%5D=desc");
+    expect(init.headers).toMatchObject({ Authorization: "Bearer pat-test" });
+  });
+
+  it("stops scanning at the first record older than the lookback window", async () => {
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValueOnce(
+        new Response(
+          JSON.stringify({
+            records: [
+              {
+                fields: {
+                  "Full Name": "Bola Yusuf",
+                  "Phone Number": "+2348099999999",
+                  "Submitted At": "2026-08-13T10:00:00.000Z",
+                },
+              },
+              {
+                fields: {
+                  "Full Name": "Amina Yusuf",
+                  "Phone Number": "+2348012345678",
+                  "Submitted At": "2026-06-01T10:00:00.000Z",
+                },
+              },
+            ],
+            offset: "next-page",
+          }),
+          { status: 200 },
+        ),
+      )
+      .mockResolvedValue(
+        new Response(JSON.stringify({ records: [] }), { status: 200 }),
+      );
+    vi.stubGlobal("fetch", fetchMock);
+
+    await expect(
+      hasRecentMembershipDuplicate({
+        fullName: "Amina Yusuf",
+        phone: "+2348012345678",
+        now: new Date("2026-08-14T10:00:00.000Z"),
+      }),
+    ).resolves.toBe(false);
+
+    expect(fetchMock).toHaveBeenCalledOnce();
+  });
+
+  it("does not treat an old or different application as a duplicate", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue(
+        new Response(
+          JSON.stringify({
+            records: [
+              {
+                fields: {
+                  "Full Name": "Amina Yusuf",
+                  "Phone Number": "+2348012345678",
+                  "Submitted At": "2026-07-01T10:00:00.000Z",
+                },
+              },
+              {
+                fields: {
+                  "Full Name": "Bola Yusuf",
+                  "Phone Number": "+2348012345678",
+                  "Submitted At": "2026-08-13T10:00:00.000Z",
+                },
+              },
+            ],
+          }),
+          { status: 200 },
+        ),
+      ),
+    );
+
+    await expect(
+      hasRecentMembershipDuplicate({
+        fullName: "Amina Yusuf",
+        phone: "+2348012345678",
+        now: new Date("2026-08-14T10:00:00.000Z"),
+      }),
+    ).resolves.toBe(false);
+  });
+
+  it("continues through Airtable pagination when no match is on the first page", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi
+        .fn()
+        .mockResolvedValueOnce(
+          new Response(
+            JSON.stringify({
+              records: [],
+              offset: "next-page",
+            }),
+            { status: 200 },
+          ),
+        )
+        .mockResolvedValueOnce(
+          new Response(
+            JSON.stringify({
+              records: [
+                {
+                  fields: {
+                    "Full Name": "Amina Yusuf",
+                    "Phone Number": "+2348012345678",
+                    "Submitted At": "2026-08-13T10:00:00.000Z",
+                  },
+                },
+              ],
+            }),
+            { status: 200 },
+          ),
+        ),
+    );
+
+    await expect(
+      hasRecentMembershipDuplicate({
+        ...input,
+        now: new Date("2026-08-14T10:00:00.000Z"),
+      }),
+    ).resolves.toBe(true);
+    expect(fetch).toHaveBeenCalledTimes(2);
+    expect(String(vi.mocked(fetch).mock.calls[1]?.[0])).toContain(
+      "offset=next-page",
+    );
+  });
+
+  it("surfaces Airtable read failures safely", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue(
+        new Response(
+          JSON.stringify({
+            error: {
+              type: "AUTHENTICATION_REQUIRED",
+              message: "Bad token",
+            },
+          }),
+          { status: 500 },
+        ),
+      ),
+    );
+
+    await expect(hasRecentMembershipDuplicate({ ...input })).rejects.toThrow(
+      "Airtable returned HTTP 500 (AUTHENTICATION_REQUIRED): Bad token",
     );
   });
 
@@ -112,15 +297,16 @@ describe("createMembershipAirtableRecord", () => {
     );
   });
 
-  it("includes Airtable's safe field error in the server-side failure", async () => {
+  it("preserves the recorded single-select option mismatch in the server-side failure", async () => {
     vi.stubGlobal(
       "fetch",
       vi.fn().mockResolvedValue(
         new Response(
           JSON.stringify({
             error: {
-              type: "INVALID_VALUE_FOR_COLUMN",
-              message: "Category: invalid single select option",
+              type: "INVALID_MULTIPLE_CHOICE_OPTIONS",
+              message:
+                'Insufficient permissions to create new select option "Farmers"',
             },
           }),
           { status: 422 },
@@ -129,7 +315,7 @@ describe("createMembershipAirtableRecord", () => {
     );
 
     await expect(createMembershipAirtableRecord(input)).rejects.toThrow(
-      "Airtable returned HTTP 422 (INVALID_VALUE_FOR_COLUMN): Category: invalid single select option",
+      'Airtable returned HTTP 422 (INVALID_MULTIPLE_CHOICE_OPTIONS): Insufficient permissions to create new select option "Farmers"',
     );
   });
 });

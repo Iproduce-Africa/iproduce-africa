@@ -3,9 +3,9 @@
 ## Status
 
 The 10 August 2026 client review approved replacing the membership wizard with
-one page and using a compact success state. Implementation is in progress;
-browser, live Airtable, Vercel environment, and final category verification
-remain release gates.
+one page and using a compact success state. Implementation, responsive visual
+QA, Vercel configuration, and live Airtable field and duplicate verification
+are complete.
 
 ## Purpose
 
@@ -48,8 +48,15 @@ are removed.
   post-submit community action; do not add duplicate Sanity fields.
 - Hide either link when its Sanity field is empty. Show a friendly phone
   follow-up message when both are empty.
-- Keep `AIRTABLE_PAT`, `AIRTABLE_BASE_ID`, and `AIRTABLE_TABLE_NAME` server-only
-  and do not import historical email registrations automatically.
+- Keep `AIRTABLE_PAT`, `AIRTABLE_BASE_ID`, and `AIRTABLE_TABLE_NAME` server-only.
+  `AIRTABLE_PAT` is an Airtable Personal Access Token — a private access key
+  used by the server, not a value for the browser or handover documents. Do not
+  import historical email registrations automatically.
+- Before creating a record, compare normalized full name and phone against
+  applications submitted in the last 30 days. A match returns an
+  already-received success state without another Airtable record or Resend
+  notification. Keep `data.records:read` and `data.records:write` restricted
+  to the client-owned membership base; do not add a duplicate CMS field.
 - When `Other` is selected in the category field, reveal a short required
   description field and hide/clear it when another category is selected.
 
@@ -69,8 +76,10 @@ are removed.
 The shared form changes to a compact success state after Airtable and Resend
 complete. It shows each configured Sanity community link independently, hides
 empty links, and uses a friendly phone follow-up message when both are absent.
-Membership keeps the honeypot but intentionally omits Turnstile; other public
-forms retain both controls.
+A recent matching application uses the same success shell with
+`Application already received`, creates no record, and sends no duplicate
+Resend notification. Membership keeps the honeypot but intentionally omits
+Turnstile; other public forms retain both controls.
 
 ## Verification
 

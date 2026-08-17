@@ -1,7 +1,7 @@
 # Membership Form Change Request
 
 **Review:** 10 August 2026
-**Status:** Approved direction; implementation and category verification pending
+**Status:** Membership implementation complete; Vercel configuration and live Airtable field and duplicate verification complete
 **Source:** Recorded client handover review and `iproduce-africa-commercial-proposal.pdf`
 
 ## Agreed user experience
@@ -54,32 +54,56 @@ record contains Full Name, Phone Number, optional Email, Country, conditional
 State, Category, conditional Category Description, Form Source, and Submitted
 At.
 
-The server reads `AIRTABLE_PAT`, `AIRTABLE_BASE_ID`, and
-`AIRTABLE_TABLE_NAME=Registrations`. The PAT is never stored in this repository,
-chat, workbook, or client-facing documentation. Airtable failures return the
-existing generic delivery error and do not show success. Existing Resend
-notifications remain; Mailchimp is newsletter-only. Historical email
-registrations are not imported.
+The server reads three environment variables from Vercel:
+
+- `AIRTABLE_PAT` — an Airtable **Personal Access Token**, meaning a private
+  access key that lets the website server read and add records. It is restricted
+  to this base and is never stored in this repository, chat, workbook, or
+  client-facing documentation.
+- `AIRTABLE_BASE_ID` — the private identifier for the client-owned base.
+- `AIRTABLE_TABLE_NAME=Registrations` — the table where membership records are
+  stored.
+
+The client has verified the access key and its read/write permissions in Vercel.
+Airtable failures return the existing generic delivery error and do not show
+success. Existing Resend notifications remain; Mailchimp is newsletter-only.
+Historical email registrations are not imported.
+
+The server checks for a matching normalized phone number and full name in the
+last 30 days before creating a record. A recent match returns an
+already-received success state, creates no second Airtable record, and sends no
+second internal notification. Older applications and same-phone submissions
+with a different name are not treated as duplicates. This requires the
+client-owned Airtable access key to retain permission to add records
+(`data.records:write`) and permission to read existing records
+(`data.records:read`), while remaining restricted to this base. The existing
+Upstash service also provides a short identity lock so simultaneous submissions
+cannot pass the lookup together.
 
 `Category` and `Form Source` are controlled select fields in the client-owned
-table. Before testing submissions, add every final website category, including
-`Other`, to `Category`, and add exactly `Page` and `Dialog` to `Form Source`.
-The website PAT is restricted to `data.records:write`; it must write records but
-must not create or alter Airtable field options. An
+table. They now match the final website categories, including `Other`, and the
+two exact form-source values `Page` and `Dialog`. If the website categories
+change later, update the Airtable select options to the same labels before the
+website change is published.
+The website's private Airtable access key is restricted to `data.records:read`
+and `data.records:write`; it must read only for the duplicate check and write
+records, but must not create or alter Airtable field options. An
 `INVALID_MULTIPLE_CHOICE_OPTIONS` response means an option is missing from the
 table configuration and should be fixed in Airtable, not by exposing broader
 PAT permissions or changing the API payload contract.
+
+The recorded 422 was an exact `Category` mismatch: the website sent `Farmers`,
+while Airtable had `Farmer` (singular). Airtable attempted to create the missing
+option and rejected it because the website key cannot change table options. The
+client resolved this by aligning the Airtable select options with the approved
+website categories. The `Category Description` long-text field was also added
+and live-tested for `Other` applications.
 
 ## Scope and pricing record
 
 The proposal's section 8 says the engagement includes simple, single-step
 forms, and section 11 allows up to two consolidated revision rounds while
-excluding changes requested after approval. Treat the single-page baseline as
-aligned with the original form boundary. Treat the category/state redesign,
-Turnstile exception, optional-email delivery changes, and CMS-powered success
-link as a separately estimated post-review change package unless the signed
-approval record shows those details were already part of the final approved
-form.
-
-Do not start implementation piecemeal. Confirm the final category list and send
-one written scope, price, delivery estimate, and acceptance checklist.
+excluding changes requested after approval. This approved membership package
+was implemented against the confirmed field list and acceptance checks. Treat
+any future changes to the fields, Airtable record shape, community links, or
+delivery integrations as a separate written scope before implementation.

@@ -71,6 +71,16 @@ exception explicitly (for example a narrowly scoped route option) so a future
 developer can see that it is intentional. Add/adjust tests for honeypot and
 rate-limit behaviour.
 
+Add membership-only duplicate protection through the client-owned Airtable
+record. The server must normalize full name and phone, look back 30 days, and
+avoid creating a second record or sending a second internal notification for a
+matching submission. Use the existing Upstash service for a short identity lock
+around the lookup-and-create sequence. A same-phone submission with a
+different name remains eligible because shared numbers are possible. Add
+`data.records:read` to the Airtable Personal Access Token (PAT, a private
+server access key) while retaining `data.records:write`; keep both permissions
+restricted to the Membership Registrations base.
+
 ## Email/API changes
 
 - Make membership email optional only in the membership schemas; do not relax
@@ -120,6 +130,10 @@ Also perform browser QA at 390px, tablet, and desktop widths:
 - No Turnstile widget or Turnstile failure blocks membership submission.
 - Honeypot submissions return the normal success shape without sending email.
 - Rate limiting still applies.
+- Repeating the same normalized name and phone within 30 days returns the
+  already-received state without a second Airtable row or internal email.
+- A same-phone submission with a different name remains eligible.
+- Airtable read failures fail safely with the generic delivery error.
 - Success state renders the current Sanity WhatsApp/Telegram link or a safe
   no-link fallback.
 - Selecting `Other` reveals a required description field; selecting another

@@ -40,15 +40,15 @@ Mailchimp hosted form rather than an API status override.
 Set these in Vercel Production before go-live. Any `NEXT_PUBLIC_*` change needs
 a redeploy because the browser bundle reads it.
 
-| Area      | Variables                                                                                                                       | Production value direction                                                              |
-| --------- | ------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
-| Resend    | `RESEND_API_KEY`, `EMAIL_FROM`                                                                                                  | Dedicated iProduce project key and verified `info@...` sender                           |
-| Inboxes   | `CONTACT_TO_EMAIL`, `PARTNERS_TO_EMAIL`, `COMMUNITY_TO_EMAIL`, `ACADEMY_TO_EMAIL`                                               | Confirm with client; all can share `info@...` until routing is separated                |
-| Mailchimp | `MAILCHIMP_API_KEY`, `MAILCHIMP_SERVER_PREFIX`, `MAILCHIMP_AUDIENCE_ID`                                                         | Client-owned account; Production only unless a separate Preview audience is intentional |
-| Airtable  | `AIRTABLE_PAT`, `AIRTABLE_BASE_ID`, `AIRTABLE_TABLE_NAME`                                                                       | Client-owned `Membership Registrations` base; `Registrations` table; server-only PAT    |
-| Turnstile | `NEXT_PUBLIC_TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY`                                                                        | Environment-specific widget pair; public site key in browser, secret key on server      |
-| Upstash   | `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN`                                                                            | Required when `VERCEL_ENV=production`; forms fail closed without them                   |
-| Vercel    | `NEXT_PUBLIC_SITE_URL`, `EMAIL_ASSETS_BASE_URL`; Vercel injects `VERCEL_ENV`, `VERCEL_URL`, and `VERCEL_PROJECT_PRODUCTION_URL` | Match the active origin; switch both URL vars after custom-domain DNS                   |
+| Area      | Variables                                                                                                                       | Production value direction                                                                                                                                |
+| --------- | ------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Resend    | `RESEND_API_KEY`, `EMAIL_FROM`                                                                                                  | Dedicated iProduce project key and verified `info@...` sender                                                                                             |
+| Inboxes   | `CONTACT_TO_EMAIL`, `PARTNERS_TO_EMAIL`, `COMMUNITY_TO_EMAIL`, `ACADEMY_TO_EMAIL`                                               | Confirm with client; all can share `info@...` until routing is separated                                                                                  |
+| Mailchimp | `MAILCHIMP_API_KEY`, `MAILCHIMP_SERVER_PREFIX`, `MAILCHIMP_AUDIENCE_ID`                                                         | Client-owned account; Production only unless a separate Preview audience is intentional                                                                   |
+| Airtable  | `AIRTABLE_PAT`, `AIRTABLE_BASE_ID`, `AIRTABLE_TABLE_NAME`                                                                       | Client-owned `Membership Registrations` base; `Registrations` table; server-only Personal Access Token (private access key) with read + write permissions |
+| Turnstile | `NEXT_PUBLIC_TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY`                                                                        | Environment-specific widget pair; public site key in browser, secret key on server                                                                        |
+| Upstash   | `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN`                                                                            | Required when `VERCEL_ENV=production`; forms fail closed without them                                                                                     |
+| Vercel    | `NEXT_PUBLIC_SITE_URL`, `EMAIL_ASSETS_BASE_URL`; Vercel injects `VERCEL_ENV`, `VERCEL_URL`, and `VERCEL_PROJECT_PRODUCTION_URL` | Match the active origin; switch both URL vars after custom-domain DNS                                                                                     |
 
 Do not manually set `VERCEL_ENV`; Vercel owns it. Use `.env.example` for names
 only, never for real secret values.
@@ -125,28 +125,36 @@ client when they want the public URL to leave the old cPanel site).
 
 Run these after the production redeploy:
 
-| Test                  | Expected result                                                                                                                  |
-| --------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| Contact form          | Internal email to `CONTACT_TO_EMAIL`; submitter receipt best-effort                                                              |
-| Partner inquiry       | Internal email to `PARTNERS_TO_EMAIL`; submitter receipt best-effort                                                             |
-| Become partner dialog | Internal email to `PARTNERS_TO_EMAIL`; submitter receipt best-effort                                                             |
-| Community form/dialog | Internal email to `COMMUNITY_TO_EMAIL`; source distinguishes page vs dialog                                                      |
-| Membership Airtable   | One record in client-owned `Membership Registrations` → `Registrations` before success; no automatic historical import           |
-| Academy registration  | Internal email to `ACADEMY_TO_EMAIL`; server resolves course/webinar title                                                       |
-| Newsletter            | New contact enters `pending`, receives confirmation, gains `Website newsletter`; repeat copy and hosted rejoin link stay generic |
-| Turnstile missing     | UI says verification is unavailable; API fails closed with `503` if reached                                                      |
-| Invalid Turnstile     | API returns `400` verification error; no email sends                                                                             |
-| Turnstile unavailable | API returns `503` after the bounded verification attempt; no email sends                                                         |
-| Honeypot filled       | API returns success; no email sends                                                                                              |
-| Rate limit exceeded   | API returns `429` with `Retry-After`; no email sends                                                                             |
-| Missing provider env  | API returns `503`; Vercel logs name the missing env key                                                                          |
+| Test                  | Expected result                                                                                                                                |
+| --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| Contact form          | Internal email to `CONTACT_TO_EMAIL`; submitter receipt best-effort                                                                            |
+| Partner inquiry       | Internal email to `PARTNERS_TO_EMAIL`; submitter receipt best-effort                                                                           |
+| Become partner dialog | Internal email to `PARTNERS_TO_EMAIL`; submitter receipt best-effort                                                                           |
+| Community form/dialog | Internal email to `COMMUNITY_TO_EMAIL`; source distinguishes page vs dialog                                                                    |
+| Membership Airtable   | One record in client-owned `Membership Registrations` → `Registrations` before success; recent matching submissions do not create a second row |
+| Academy registration  | Internal email to `ACADEMY_TO_EMAIL`; server resolves course/webinar title                                                                     |
+| Newsletter            | New contact enters `pending`, receives confirmation, gains `Website newsletter`; repeat copy and hosted rejoin link stay generic               |
+| Turnstile missing     | UI says verification is unavailable; API fails closed with `503` if reached                                                                    |
+| Invalid Turnstile     | API returns `400` verification error; no email sends                                                                                           |
+| Turnstile unavailable | API returns `503` after the bounded verification attempt; no email sends                                                                       |
+| Honeypot filled       | API returns success; no email sends                                                                                                            |
+| Rate limit exceeded   | API returns `429` with `Retry-After`; no email sends                                                                                           |
+| Missing provider env  | API returns `503`; Vercel logs name the missing env key                                                                                        |
 
 Before the membership smoke test, confirm the client-owned Airtable schema is
 ready: `Category` contains every final website category including `Other`, and
-the `Form Source` select contains exactly `Page` and `Dialog`. The website PAT
-only needs `data.records:write`; it cannot create missing select options. A
+the `Form Source` select contains exactly `Page` and `Dialog`. The website's
+Airtable Personal Access Token (a private server access key) needs
+`data.records:read` and `data.records:write`; it cannot create missing select
+options. The client has verified this access key and its permissions in Vercel.
+A
 422 `INVALID_MULTIPLE_CHOICE_OPTIONS` response identifies a missing option in
 the Airtable field configuration.
+
+Also verify duplicate handling: the same normalized full name and phone within
+30 days returns an already-received success state without a second Airtable
+record or Resend notification; an older record or same-phone/different-name
+submission remains eligible.
 
 For failure tests, use preview/staging where possible so production lead capture
 is not interrupted.
@@ -166,6 +174,8 @@ is not interrupted.
   service unavailability (`503`) from invalid visitor verification (`400`).
 - Newsletter has same-session duplicate-submit protection; Mailchimp provides
   durable cross-device member uniqueness through the normalized subscriber hash.
+- Membership uses an Airtable-backed 30-day duplicate check on normalized full
+  name and phone, plus an Upstash short identity lock for simultaneous requests.
 - Self-unsubscribed contacts keep their consent state until they explicitly
   rejoin through the client-owned hosted form.
 - Server logs now name missing config keys without printing secret values.
@@ -184,7 +194,7 @@ is not interrupted.
   repair; background reconciliation is intentionally deferred.
 - Email logo delivery depends on `EMAIL_ASSETS_BASE_URL` or `NEXT_PUBLIC_SITE_URL`
   pointing at a deployed site that serves `/brand/email-logo.png`.
-- A successful Resend send followed by a lost browser response can still be
-  retried as a second submission. Client-side locking prevents concurrent
-  repeats, not this uncertain-response case; durable submission idempotency is a
-  separate production-hardening decision.
+- If Airtable succeeds and Resend fails, the canonical row remains while the
+  applicant receives a generic delivery error. The duplicate guard prevents a
+  second row on retry; operational notification retry remains a separate
+  delivery-hardening decision.

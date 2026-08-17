@@ -112,6 +112,9 @@ export type MembershipApplicationFormContent = {
   successTitle: string;
   successDescription: string;
   successNoChannelsDescription: string;
+  duplicateTitle: string;
+  duplicateDescription: string;
+  duplicateResetLabel: string;
   sendAnotherLabel: string;
   otherOptionValue: string;
   placeholders: {

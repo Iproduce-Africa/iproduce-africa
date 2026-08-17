@@ -16,6 +16,7 @@ import {
 
 type UsePublicFormSubmitOptions = {
   successToast?: string;
+  duplicateSuccessToast?: string;
   skipTurnstile?: boolean;
 };
 
@@ -23,6 +24,7 @@ type PublicFormSubmitResult =
   | {
       success: true;
       communityChannels?: { whatsapp?: string; telegram?: string };
+      duplicate?: boolean;
     }
   | { success: false; error: string };
 
@@ -86,13 +88,17 @@ export function usePublicFormSubmit(
             return { success: false as const, error: result.error };
           }
 
-          if (options?.successToast) {
-            reinforceFormSuccess(options.successToast);
+          const successToast = result.duplicate
+            ? options?.duplicateSuccessToast
+            : options?.successToast;
+          if (successToast) {
+            reinforceFormSuccess(successToast);
           }
 
           bumpTurnstileReset();
           return {
             success: true as const,
+            duplicate: result.duplicate,
             communityChannels: result.communityChannels,
           };
         } finally {

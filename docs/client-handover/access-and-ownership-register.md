@@ -24,6 +24,18 @@ are tested, and temporary keys are rotated. The domain registrar or authoritativ
 DNS provider must also be confirmed before any DNS record changes. Preserve Zoho
 MX records and Resend/verification TXT records during DNS work.
 
+The membership form also uses the client-owned Airtable base `Membership
+Registrations`, table `Registrations`, as its canonical registration record.
+The website uses an Airtable **Personal Access Token** — a private access key
+for server-to-server communication. Its read permission checks for a recent
+duplicate; its write permission adds a new registration. The key is restricted
+to this base and stored only in Vercel environment variables. The client has
+verified the key and both permissions in Vercel, the category options match
+the website exactly, the `Registrations` table carries every field the website
+writes, and live submission QA passes across all of them. The membership
+integration is production-ready. Never put the key, base ID, or applicant
+records in the client workbook.
+
 The membership form simplification agreed in the same review is a separate
 implementation change request. It is not an account-access action and should be
 tracked with its own scope and acceptance checks.

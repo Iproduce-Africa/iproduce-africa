@@ -9,10 +9,17 @@ Use this as the quick checkpoint list across shared sections and public pages.
 - [x] Optional-email Resend notification and conditional receipt
 - [x] Sanity-managed WhatsApp/Telegram success links and empty-link fallback
 - [x] Local formatting, lint, typecheck, build, schema, API, Airtable, and email tests
+- [x] Membership duplicate check: normalized full name + phone within 30 days, with Upstash simultaneous-request lock
+- [x] Duplicate lookup requests newest-first and stops at the 30-day cutoff instead of scanning the whole table
+- [x] Lock covers only the duplicate lookup and Airtable write, then releases only while this request still owns it
+- [x] A busy lock returns the existing generic retryable delivery error; only an Airtable-confirmed match returns already received
 - [x] Responsive DOM rendering checked at mobile (390px), tablet (768px), and desktop (1440px)
-- [ ] Pre-seed client-owned Airtable select options for all final categories and `Page`/`Dialog`
-- [ ] Interactive browser submission QA, Vercel env setup, and live Airtable smoke test
-- [ ] Obtain Toby's final category list and record sign-off before production
+- [x] Airtable Personal Access Token and read/write permissions verified in Vercel
+- [x] Category options synced between code and the client-owned Airtable single select
+- [x] Toby's final category list confirmed and recorded
+- [x] `Category Description` field added to the client-owned `Registrations` table
+- [x] Live submission QA covering every conditional field path — `Other` + description, Nigerian `State`, optional `Email`, and both `Page` and `Dialog` sources
+- [x] Live duplicate check verified: a repeat name + phone returns already received with no second record
 
 ## Shared
 
@@ -73,7 +80,7 @@ Use this as the quick checkpoint list across shared sections and public pages.
       membership-form Turnstile dependency only; retain honeypot and Upstash
       rate limiting.
 - [x] Show the editable Sanity community link on the post-submit success state.
-- [ ] Obtain Toby's final category list and record sign-off before production.
+- [x] Toby's final category list confirmed and recorded before Airtable configuration.
 - [ ] Create and test client-owned GitHub, Vercel, Cloudflare, and Upstash
       accounts using `dev@iproduceafrica.com`; invite Hassan as collaborator.
 - [ ] Verify the authoritative domain/DNS provider before changing records;

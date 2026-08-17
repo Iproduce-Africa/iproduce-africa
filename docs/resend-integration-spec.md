@@ -73,9 +73,12 @@ shared form layer unless a form has a genuine layout-specific need.
 - Preserve the existing synchronous submit lock, server-side verification,
   honeypot, rate limiting, and production fail-closed behavior.
 
-Not part of this UX pass: a subscriber database, CRM, broad form architecture
-rewrite, or advanced security controls without production evidence. Durable
-submission idempotency remains a separate delivery-reliability decision.
+Not part of this UX pass: a subscriber database, CRM, or broad form architecture
+rewrite. Membership now has a scoped Airtable-backed duplicate check for the
+same normalized full name and phone within 30 days; this is not a universal
+idempotency layer for every public form. If Airtable succeeds and Resend fails,
+the row remains canonical and operational notification retry is still a
+separate delivery-reliability decision.
 
 ## Out Of Scope For This Integration
 
@@ -216,7 +219,8 @@ double-opt-in confirmation. The production Mailchimp lifecycle test passed, so
 the old newsletter-only Resend orchestrator, templates, previews, and
 `NEWSLETTER_TO_EMAIL` variable have been removed.
 
-Duplicate-submit handling is intentionally client-side for this phase:
+Duplicate-submit handling for newsletter and the other non-membership forms is
+intentionally client-side for this phase:
 
 - `usePublicFormSubmit` has a synchronous in-flight lock so repeat clicks or
   Enter-key repeats cannot start a second POST before React finishes disabling
@@ -224,8 +228,12 @@ Duplicate-submit handling is intentionally client-side for this phase:
 - `NewsletterSignupForm` de-dupes normalized email addresses within the current
   browser session (in memory + `sessionStorage`). This covers the blog sidebar
   plus global footer case without adding a subscriber database early.
-- This is not a durable mailing-list uniqueness guarantee. Real cross-device or
-  long-term de-dupe belongs with the future subscriber list tool / CRM.
+- Membership is the approved exception: its server-side Airtable lookup blocks
+  a matching normalized full name and phone within 30 days before a second
+  record or internal notification can be created.
+- Newsletter de-duplication is not a durable mailing-list uniqueness guarantee.
+  Real cross-device or long-term de-dupe belongs with the subscriber provider
+  or a future CRM decision.
 
 Marketing campaigns (Mailchimp/Brevo) stay out of scope until the client asks.
 

@@ -3,6 +3,86 @@
 Keep this log short. It exists so Nabeel, Codex, Cursor, Claude, or any future
 agent can continue work without depending on chat history.
 
+## 15 August 2026 — lock-busy response correction
+
+A busy Upstash identity lock does not prove that the in-flight request created
+an Airtable record. The route now sends the existing generic retryable delivery
+error instead of falsely showing `Application already received`. Only an
+Airtable-confirmed matching application receives that duplicate success state.
+The lock now covers only the duplicate lookup and Airtable write; Resend and
+Sanity work happen after it releases. The route test covers this failure path.
+
+## 15 August 2026 — duplicate-protection hardening and category sync
+
+Toby's final category list is confirmed and the client-owned Airtable single
+select now matches the code exactly, so the earlier
+`INVALID_MULTIPLE_CHOICE_OPTIONS` failure is resolved and live submission QA
+passes. Three defects in the new duplicate-protection code were fixed:
+
+- The duplicate lookup paged the entire table on every submission because it
+  neither sorted nor filtered. It now requests records newest-first and stops
+  at the first record older than the 30-day cutoff, bounding the scan to the
+  lookback window instead of total registrations.
+- The Upstash lock now covers only the bounded duplicate lookup and Airtable
+  write, rather than Resend and Sanity work. Its 30-second TTL covers that
+  critical record-creation path. Release also ran an unconditional `del`, which
+  could delete a lock a later request owned; it now uses a compare-and-delete
+  script keyed to this request's token.
+- A busy lock is not a stored duplicate. It now returns the existing generic
+  retryable delivery error, while only an Airtable-confirmed match returns the
+  already-received state.
+
+The `Registrations` table was missing a `Category Description` field, so an
+`Other` submission returned HTTP 422 (`UNKNOWN_FIELD_NAME`). The writer matches
+the agreed record shape and was left unchanged — the field was added in
+Airtable instead, because folding the answer into another field would lose the
+applicant's own description. That field now exists.
+
+Live QA then covered every conditional write path, not just the always-written
+fields: `Other` plus its description, a Nigerian submission for `State`, an
+application carrying the optional `Email`, and both `Page` and `Dialog` form
+sources. The repeat-submission check also returned the already-received state
+with no second record. The membership Airtable integration is complete; no
+membership items remain open.
+
+## 15 August 2026 — Airtable 422 field/value diagnosis
+
+Reconciled the recorded live failure with the current writer and focused tests.
+The POST sent `Category: "Farmers"`, while the client Airtable single-select
+configuration had `Farmer`; Airtable returned HTTP 422
+`INVALID_MULTIPLE_CHOICE_OPTIONS` because the website key could not create the
+missing option. The writer's `Form Source` mapping is already exact: `page` →
+`Page` and `dialog` → `Dialog`; no Form Source mismatch is evidenced by the
+recorded error. The test now preserves the exact Airtable diagnostic. No code
+category rename or fallback was made: Toby's final category list and written
+client sign-off remain required before configuring the final Airtable options
+and running the live smoke test.
+
+## 14 August 2026 — handover wording and Vercel verification
+
+Updated the client-facing handover notes and access tables to explain that an
+Airtable Personal Access Token is simply a private server access key. The
+client confirmed that the key and its read/write permissions are configured in
+Vercel. The key itself remains absent from the repository and handover files;
+only the live duplicate smoke test remains open.
+
+## 14 August 2026 — membership duplicate protection
+
+Added a membership-only duplicate check before Airtable record creation. The
+server reads only the Airtable identity fields needed to compare normalized
+full name and phone within a 30-day window. A match returns an
+already-received success state without creating another row or sending another
+internal Resend notification. Older records and same-phone submissions with a
+different name remain eligible. The existing Upstash service now supplies a
+short hashed identity lock around the lookup-and-create sequence to protect
+against simultaneous requests. The client PAT must retain `data.records:write`
+and add `data.records:read`, restricted to the Membership Registrations base.
+Local duplicate, pagination, Airtable-failure, and route tests were added;
+responsive visual QA was checked at 390px, 768px, and 1440px; and the
+client-safe access summary and internal ownership register now include
+Airtable without credentials. Vercel permission verification is complete; the
+live duplicate smoke test remains open.
+
 ## 14 August 2026 — membership form copy polish
 
 Refined the membership form copy without changing its fields or behavior:

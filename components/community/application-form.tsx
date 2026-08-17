@@ -51,6 +51,7 @@ export function MembershipApplicationForm({
   surface = "card",
 }: MembershipApplicationFormProps) {
   const [submitted, setSubmitted] = useState(false);
+  const [duplicate, setDuplicate] = useState(false);
   const [channels, setChannels] = useState(communityChannels);
   const otherValue = content.otherOptionValue;
   const form = useForm<MembershipClientValues>({
@@ -69,7 +70,11 @@ export function MembershipApplicationForm({
   const category = useWatch({ control: form.control, name: "category" });
   const { isSubmitting, submitError, submit } = usePublicFormSubmit(
     "/api/community/application",
-    { successToast: content.successTitle, skipTurnstile: true },
+    {
+      successToast: content.successTitle,
+      duplicateSuccessToast: content.duplicateTitle,
+      skipTurnstile: true,
+    },
   );
 
   useEffect(() => {
@@ -83,6 +88,7 @@ export function MembershipApplicationForm({
   async function onSubmit(values: MembershipClientValues) {
     const result = await submit({ ...values, source });
     if (result.success) {
+      setDuplicate(Boolean(result.duplicate));
       setChannels(result.communityChannels);
       setSubmitted(true);
     }
@@ -93,6 +99,7 @@ export function MembershipApplicationForm({
       withPublicFormSecurity({ ...membershipApplicationDefaultValues, source }),
     );
     setSubmitted(false);
+    setDuplicate(false);
     setChannels(communityChannels);
   }
 
@@ -104,6 +111,10 @@ export function MembershipApplicationForm({
         <MembershipApplicationSuccess
           title={content.title}
           successTitle={content.successTitle}
+          duplicate={duplicate}
+          duplicateTitle={content.duplicateTitle}
+          duplicateDescription={content.duplicateDescription}
+          duplicateResetLabel={content.duplicateResetLabel}
           description={
             hasChannel
               ? content.successDescription
@@ -121,6 +132,10 @@ export function MembershipApplicationForm({
       <MembershipApplicationSuccess
         title={content.title}
         successTitle={content.successTitle}
+        duplicate={duplicate}
+        duplicateTitle={content.duplicateTitle}
+        duplicateDescription={content.duplicateDescription}
+        duplicateResetLabel={content.duplicateResetLabel}
         description={
           hasChannel
             ? content.successDescription

@@ -17,6 +17,7 @@ export type SubmitPublicFormResult =
   | {
       success: true;
       communityChannels?: { whatsapp?: string; telegram?: string };
+      duplicate?: boolean;
     }
   | { success: false; error: string; status: number };
 
@@ -43,12 +44,17 @@ export async function submitPublicForm(
   const payload = (await response.json().catch(() => null)) as {
     success?: boolean;
     error?: string;
+    duplicate?: unknown;
     communityChannels?: unknown;
   } | null;
 
   if (response.ok && payload?.success) {
     return {
       success: true,
+      duplicate:
+        payload && typeof payload.duplicate === "boolean"
+          ? payload.duplicate
+          : undefined,
       communityChannels:
         payload && typeof payload.communityChannels === "object"
           ? (payload.communityChannels as {
