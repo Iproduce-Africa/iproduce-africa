@@ -32,6 +32,7 @@ function sourceLabel(source: CommunityApplicationEmailInput["source"]) {
   return source === "page" ? "Page" : "Dialog";
 }
 
+// This is the email that is sent to the internal team when a new community application is received.
 export function CommunityApplicationNotificationTemplate({
   input,
 }: {
@@ -86,6 +87,7 @@ export function CommunityApplicationNotificationTemplate({
   );
 }
 
+// This is the email that is sent to the subscriber when their community application is received.
 export function CommunityApplicationReceiptTemplate({
   fullName,
 }: {
@@ -121,7 +123,7 @@ export function CommunityApplicationReceiptTemplate({
     </EmailShell>
   );
 }
-
+// This is the email that is sent to the internal team when a new community application is received.
 export async function buildCommunityApplicationNotificationEmail(
   input: CommunityApplicationEmailInput,
 ): Promise<CommunityEmailBundle> {
@@ -131,6 +133,7 @@ export async function buildCommunityApplicationNotificationEmail(
   return { subject: `Community application: ${input.fullName}`, html, text };
 }
 
+// This is the email that is sent to the subscriber when their community application is received.
 export async function buildCommunityApplicationReceiptEmail(
   input: CommunityApplicationEmailInput,
 ): Promise<CommunityEmailBundle> {
