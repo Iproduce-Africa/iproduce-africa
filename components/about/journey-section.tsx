@@ -156,7 +156,7 @@ function StoryImageStack({
           priority={index === 0}
           sizes={imageSizes}
           className={cn(
-            "object-cover transition-opacity ease-in-out",
+            "transition-opacity ease-in-out", milestone.image === "/images/about/journey-meeting.jpg" ? "object-contain" : "object-cover",
             reduceMotion ? "duration-0" : "duration-700",
             index === visibleIndex ? "opacity-100" : "opacity-0",
           )}
