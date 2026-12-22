@@ -103,8 +103,8 @@ export const aboutPageContent = {
     eyebrow: "Our Journey",
     title: "How we've gone thus far over the years",
     focusPanelLabel: "What we focused on",
-    anchorImage: "/images/about/journey-woman.webp",
-    anchorImageAlt: "Agribusiness leader speaking at a community event",
+    anchorImage: "/images/about/journey-launch.jpg",
+    anchorImageAlt: "Two women at the iProduce launch event",
     anchorImageCaption: "Voices from the community we serve",
     milestones: [
       {
