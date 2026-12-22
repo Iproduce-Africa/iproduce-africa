@@ -138,8 +138,8 @@ export const aboutPageContent = {
         title: "Ecosystem Expansion",
         description:
           "Opened institutional partnerships with universities, development agencies, and agricultural bodies across West and East Africa.",
-        image: placeholderImages.about.journey.expansion,
-        imageAlt: "Stakeholders meeting to build partnerships",
+        image: "/images/about/journey-meeting.jpg",
+        imageAlt: "Three women at an iProduce partnership meeting",
         focusPoints: [
           "Institutional partnerships",
           "Regional ecosystem reach",
